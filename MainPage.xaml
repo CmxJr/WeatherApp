@@ -10,6 +10,7 @@
             Spacing="20">
             
             <Label Text="Current Location:"
+                    x:Name="CityLabel"
                    FontSize="Title"
                    FontAttributes="Bold"/>
             <Label x:Name="LBLLocation"

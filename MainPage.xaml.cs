@@ -37,8 +37,9 @@ public partial class MainPage : ContentPage
 				string region = localName?.AdminArea ?? "";
 				string country = localName?.CountryName ?? "";
 
-				LBLLocation.Text = $"Latitude: {location.Latitude:F4}, \nLongitude: {location.Longitude:F4}" + 
-					$"\n{city}, {region}, {country}";
+				LBLLocation.Text =$"\n{city}, {region}, {country}";
+
+				CityLabel.Text = $"Location: {city}";
 				
 				//calling getweather
 				await GetWeather(location.Latitude, location.Longitude);
