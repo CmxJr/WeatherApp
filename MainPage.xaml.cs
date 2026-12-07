@@ -17,7 +17,7 @@ public partial class MainPage : ContentPage
 
 			//Location location = await Geolocation.GetLastKnownLocationAsync();
 
-			var request = new GeolocationRequest(GeolocationAccuracy.Medium, TimeSpan.FromSeconds(10));
+			var request = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromSeconds(10));
 			Location location = await Geolocation.GetLocationAsync(request);
 			
 
