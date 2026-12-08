@@ -6,65 +6,79 @@
 
        <ContentPage.Resources>
     <ResourceDictionary>
-
         <!-- Color name -->
-        <Color x:Key="CardBackground">#FFF8E7</Color>
-
+        <Color x:Key="CardBackground">#FF3E74CA</Color>
         <!-- labels -->
         <Style x:Key="TitleStyle" TargetType="Label">
-            <Setter Property="FontSize" Value="24" />
-            <Setter Property="FontAttributes" Value="Bold" />
-            <Setter Property="TextColor" Value="#263B5A" />
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontFamily" Value="PixelText" />
+            <Setter Property="TextColor" Value="#1B1F3B" />
         </Style>
-
+        <!-- city names -->
+        <Style x:Key="CityStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontFamily" Value="PixelTitle" />
+        </Style>
+        <!-- Ceulcius -->
+        <Style x:Key="BigTempStyle" TargetType="Label">
+            <Setter Property="FontFamily" Value="PixelTitle" />
+            <Setter Property="FontSize" Value="32" />
+        </Style>
         <!-- buttons -->
         <Style x:Key="MainButtonStyle" TargetType="Button">
-            <Setter Property="BackgroundColor" Value="#263B5A" />
-            <Setter Property="TextColor" Value="White" />
+            <Setter Property="BackgroundColor" Value="#FFFFFF" />
+            <Setter Property="TextColor" Value="#1B1F3B" />
+            <Setter Property="FontFamily" Value="PixelText" />
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="BorderColor" Value="#1B1F3B" />
+            <Setter Property="BorderWidth" Value="3" />
             <Setter Property="CornerRadius" Value="0" />
         </Style>
 
         <!--! Card -->
         <Style x:Key="CardStyle" TargetType="Border">
-              <Setter Property="Stroke" Value="Black"/>
-              <Setter Property="StrokeThickness" Value="4"/>
-              <Setter Property="Padding" Value="12"/>
-              <Setter Property="BackgroundColor" Value="{StaticResource CardBackground}"/>
-       </Style>
-
+            <Setter Property="Stroke" Value="#1B1F3B"/>
+            <Setter Property="StrokeThickness" Value="3"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="BackgroundColor" Value="{StaticResource CardBackground}"/>
+        </Style>
     </ResourceDictionary>
 </ContentPage.Resources>
 
     <ScrollView>
-        <VerticalStackLayout Padding="30,30" Spacing="20">
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+                    <!-- City country labels -->
+            <VerticalStackLayout Spacing="6">
+                <Label x:Name="CityLabel" Text="..." Style="{StaticResource CityStyle}"/>
+                <Label x:Name="LBLLocation" Text="Searching..." TextColor="#4A5280"/>
+            </VerticalStackLayout>
+
+            <!-- weather card -->
+        <Border Style="{StaticResource CardStyle}">
+            <Grid ColumnDefinitions="*,110" ColumnSpacing="12">
+
+                <VerticalStackLayout Spacing="6">
+                    <Label x:Name="LBLTemp" Text="--" Style="{StaticResource BigTempStyle}"/>
+                    <Label x:Name="LBLCurrent" Text="Current weather..."/>
+                </VerticalStackLayout>
+
+                <!-- character space -->
+                <Border Grid.Column="1"
+                        Stroke="#1B1F3B" StrokeThickness="3"
+                        BackgroundColor="#DCEBFF"
+                        VerticalOptions="Fill">
+                    <Label Text="🐱" FontSize="48"
+                        HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Border>
+            </Grid>
+        </Border>
             
-            <Label   Text="Current Location:"
-                     x:Name="CityLabel"
-                     Style="{StaticResource TitleStyle}"/>
+            <Label x:Name="LBLForecast" Text="Loading forecast..."/>
 
-            <Label   x:Name="LBLLocation"
-                     Text="Searching..."
-                     TextColor="Gray"/>
-
-            <Label   Text="Current Weather:"
-                     Style="{StaticResource TitleStyle}"
-                     FontAttributes="Bold"
-                     Margin="0,10,0,0"/>
-
-              <Border Style="{StaticResource CardStyle}">
-                     <Label x:Name="LBLCurrent"
-                            Text="Loading weather..."
-                            FontSize="16"/>
-                     </Border>
-
-            <Label   x:Name="LBLForecast"
-                     Text="Loading forecast..."
-                     FontSize="14"/>
-                    
-            <Button x:Name="BTNUpdateLocation"
-                    Text="Update Location" 
-                    Style="{StaticResource MainButtonStyle}"
-                    Clicked="BTNUpdateLocation_Clicked"/>
+        <Button x:Name="BTNUpdateLocation" Text="UPDATE LOCATION"
+                Style="{StaticResource MainButtonStyle}"
+                Clicked="BTNUpdateLocation_Clicked"/>
 
         </VerticalStackLayout>
     </ScrollView>

@@ -39,7 +39,8 @@ public partial class MainPage : ContentPage
 
 				LBLLocation.Text =$"\n{city}, {region}, {country}";
 
-				CityLabel.Text = $"Location: {city}";
+				CityLabel.Text = $"{city}";
+			
 				
 				//calling getweather
 				await GetWeather(location.Latitude, location.Longitude);
@@ -101,6 +102,11 @@ public partial class MainPage : ContentPage
 			}
 		}
         WeatherData data = JsonSerializer.Deserialize<WeatherData>(json);
+
+		// Updating labels Ceulsius
+		LBLTemp.Text = $"{data.current.temperature_2m:F1}°C";
+
+		// Updating label, using the GetDescription method to convert the weather code into description
 
         LBLCurrent.Text = GetDescription(data.current.weather_code)
    		 + $"\n{data.current.temperature_2m:F1} °C "
