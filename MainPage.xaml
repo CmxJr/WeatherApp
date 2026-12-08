@@ -4,33 +4,66 @@
              Shell.NavBarIsVisible="False"
              x:Class="WeatherAppTutorial.MainPage">
 
+       <ContentPage.Resources>
+    <ResourceDictionary>
+
+        <!-- Color name -->
+        <Color x:Key="CardBackground">#FFF8E7</Color>
+
+        <!-- labels -->
+        <Style x:Key="TitleStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="#263B5A" />
+        </Style>
+
+        <!-- buttons -->
+        <Style x:Key="MainButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#263B5A" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="0" />
+        </Style>
+
+        <!--! Card -->
+        <Style x:Key="CardStyle" TargetType="Border">
+              <Setter Property="Stroke" Value="Black"/>
+              <Setter Property="StrokeThickness" Value="4"/>
+              <Setter Property="Padding" Value="12"/>
+              <Setter Property="BackgroundColor" Value="{StaticResource CardBackground}"/>
+       </Style>
+
+    </ResourceDictionary>
+</ContentPage.Resources>
+
     <ScrollView>
-        <VerticalStackLayout
-            Padding="30,30"
-            Spacing="20">
+        <VerticalStackLayout Padding="30,30" Spacing="20">
             
-            <Label Text="Current Location:"
-                    x:Name="CityLabel"
-                   FontSize="Title"
-                   FontAttributes="Bold"/>
-            <Label x:Name="LBLLocation"
-                   Text="Searching..."
-                   TextColor="Gray"/>
+            <Label   Text="Current Location:"
+                     x:Name="CityLabel"
+                     Style="{StaticResource TitleStyle}"/>
 
-            <Label Text="Current Weather:"
-                   FontSize="Title"
-                   FontAttributes="Bold"
-                   Margin="0,10,0,0"/>
+            <Label   x:Name="LBLLocation"
+                     Text="Searching..."
+                     TextColor="Gray"/>
 
-            <Label x:Name="LBLCurrent"
-                    Text="Loading weather..."
-                   FontSize="16"/>
+            <Label   Text="Current Weather:"
+                     Style="{StaticResource TitleStyle}"
+                     FontAttributes="Bold"
+                     Margin="0,10,0,0"/>
 
-            <Label x:Name="LBLForecast"
-                   FontSize="14"/>
+              <Border Style="{StaticResource CardStyle}">
+                     <Label x:Name="LBLCurrent"
+                            Text="Loading weather..."
+                            FontSize="16"/>
+                     </Border>
+
+            <Label   x:Name="LBLForecast"
+                     Text="Loading forecast..."
+                     FontSize="14"/>
                     
             <Button x:Name="BTNUpdateLocation"
-                    Text="Update Location"
+                    Text="Update Location" 
+                    Style="{StaticResource MainButtonStyle}"
                     Clicked="BTNUpdateLocation_Clicked"/>
 
         </VerticalStackLayout>
