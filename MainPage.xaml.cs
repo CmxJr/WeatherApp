@@ -168,4 +168,14 @@ private string GetDescription(int code)
 		await GetLocation();
 	}
 
+	private async void BTNActivitPlanner_Clicked(object? sender, EventArgs e)
+	{
+		// Implementation for activity planner button
+	}
+
+	private async void BTNCompare_Clicked(object? sender, EventArgs e)
+	{
+		// Implementation for compare weather button
+	}
+
 }

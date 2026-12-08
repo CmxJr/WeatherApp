@@ -6,8 +6,6 @@
 
        <ContentPage.Resources>
     <ResourceDictionary>
-        <!-- Color name -->
-        <Color x:Key="CardBackground">#FF3E74CA</Color>
         <!-- labels -->
         <Style x:Key="TitleStyle" TargetType="Label">
             <Setter Property="FontSize" Value="22" />
@@ -26,8 +24,8 @@
         </Style>
         <!-- buttons -->
         <Style x:Key="MainButtonStyle" TargetType="Button">
-            <Setter Property="BackgroundColor" Value="#FFFFFF" />
-            <Setter Property="TextColor" Value="#1B1F3B" />
+            <Setter Property="BackgroundColor" Value="#FFEFC144" />
+            <Setter Property="TextColor" Value="White" />
             <Setter Property="FontFamily" Value="PixelText" />
             <Setter Property="FontSize" Value="22" />
             <Setter Property="BorderColor" Value="#1B1F3B" />
@@ -46,7 +44,7 @@
 </ContentPage.Resources>
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="20">
+        <VerticalStackLayout Padding="20" Spacing="20" BackgroundColor="#FFC4CFED">
 
                     <!-- City country labels -->
             <VerticalStackLayout Spacing="6">
@@ -55,7 +53,7 @@
             </VerticalStackLayout>
 
             <!-- weather card -->
-        <Border Style="{StaticResource CardStyle}">
+        <Border Style="{StaticResource CardStyle}" BackgroundColor="#FF9191E7">
             <Grid ColumnDefinitions="*,110" ColumnSpacing="12">
 
                 <VerticalStackLayout Spacing="6">
@@ -64,7 +62,7 @@
                 </VerticalStackLayout>
 
                 <!-- character space -->
-                <Border Grid.Column="1"
+                <Border Grid.Column="1" 
                         Stroke="#1B1F3B" StrokeThickness="3"
                         BackgroundColor="#DCEBFF"
                         VerticalOptions="Fill">
@@ -76,9 +74,41 @@
             
             <Label x:Name="LBLForecast" Text="Loading forecast..."/>
 
+            
+
         <Button x:Name="BTNUpdateLocation" Text="UPDATE LOCATION"
                 Style="{StaticResource MainButtonStyle}"
                 Clicked="BTNUpdateLocation_Clicked"/>
+                
+        
+         <Border Style="{StaticResource CardStyle}" BackgroundColor="#FF9191E7">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                <BoxView Color="#1B1F3B"
+                    TranslationX="5"
+                    TranslationY="5" />
+
+                <Button x:Name="BTNActivitPlanner" Text="ACTIVITY PLANNER"
+                Style="{StaticResource MainButtonStyle}"
+                Clicked="BTNActivitPlanner_Clicked"/>
+
+                <BoxView Grid.Column="1"
+                    Color="#1B1F3B"
+                    TranslationX="5"
+                    TranslationY="5" />
+
+                <Button Grid.Column="1" x:Name="BTNCompare" Text="COMPARE WEATHER"
+                Style="{StaticResource MainButtonStyle}"
+                Clicked="BTNCompare_Clicked"/>
+
+                <VerticalStackLayout Spacing="6">
+
+                    
+                </VerticalStackLayout>
+
+                
+            </Grid>
+        </Border>
 
         </VerticalStackLayout>
     </ScrollView>
