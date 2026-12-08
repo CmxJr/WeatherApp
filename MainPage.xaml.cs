@@ -68,7 +68,7 @@ public partial class MainPage : ContentPage
 {
     try
     {
-        LBLCurrent.Text = "Loading weather...";
+        LBLForecast.Text = "";
 
         // InvariantCulture: força o ponto decimal. Num computador em português, "53,27" quebraria a URL.
         string lat = latitude.ToString("F4", CultureInfo.InvariantCulture);
@@ -115,7 +115,7 @@ public partial class MainPage : ContentPage
    	 		+ $"{data.daily.temperature_2m_min[i]:F0}° / {data.daily.temperature_2m_max[i]:F0}°C"
                 + $"  wind {data.daily.wind_speed_10m_max[i]:F0} km/h\n";
         }
-        LBLForecast.Text = forecast;
+        LBLForecast.Text += forecast;
     }
     catch (HttpRequestException)
     {
