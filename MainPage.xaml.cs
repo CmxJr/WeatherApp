@@ -80,7 +80,26 @@ public partial class MainPage : ContentPage
             + "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max"
             + "&forecast_days=7&timezone=auto";
 
-        string json = await App.Http.GetStringAsync(url);
+        string fileName = Path.Combine(FileSystem.Current.AppDataDirectory, "weather.json");
+		string json;
+		try
+		{
+			json = await App.Http.GetStringAsync(url);
+			File.WriteAllText(fileName, json);   // store the new verstion
+		}
+		catch (HttpRequestException)
+		{
+			if (File.Exists(fileName))
+			{
+				json = File.ReadAllText(fileName);   // no connection, uses the last version available
+				LBLForecast.Text = "(offline: showing saved data)";
+			}
+			else
+			{
+				LBLCurrent.Text = "No connection and no saved data.";
+				return;
+			}
+		}
         WeatherData data = JsonSerializer.Deserialize<WeatherData>(json);
 
         LBLCurrent.Text = GetDescription(data.current.weather_code)
