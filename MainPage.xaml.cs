@@ -13,6 +13,8 @@ public partial class MainPage : ContentPage
 	protected override async void OnAppearing()
 	{
 		base.OnAppearing();
+		string character = Preferences.Get("SelectedCharacter", "cat");
+    	IMGCharacter.Source = $"{character}_profile.jpeg";
 		await GetLocation();
 	}
 
@@ -127,8 +129,7 @@ public partial class MainPage : ContentPage
 
 				// Display weather condition text and "feels like" temperature
 				LBLCurrent.Text = GetDescription(data.current.weather_code)
-					+ $"\n{data.current.temperature_2m:F1} °C "
-					+ $"(feels like {data.current.apparent_temperature:F1} °C)";
+					+ $"\nfeels like {data.current.apparent_temperature:F1}°C";
 
 				// Updates the character image based on current weather code
     			IMGCharacter.Source = GetCharacterImage(data.current.weather_code);

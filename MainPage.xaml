@@ -25,13 +25,15 @@
         </Style>
         <!-- city names -->
         <Style x:Key="CityStyle" TargetType="Label">
-            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontSize" Value="40" />
+            <Setter Property="TextColor" Value="#1B1F3B" />
             <Setter Property="FontFamily" Value="PixelTitle" />
         </Style>
         <!-- Ceulcius -->
         <Style x:Key="BigTempStyle" TargetType="Label">
             <Setter Property="FontFamily" Value="PixelTitle" />
-            <Setter Property="FontSize" Value="32" />
+            <Setter Property="FontSize" Value="44" />
+            <Setter Property="TextColor" Value="#1B1F3B" />
         </Style>
         <!-- buttons -->
         <Style x:Key="MainButtonStyle" TargetType="Button">
@@ -84,35 +86,32 @@
                 <Label x:Name="LBLLocation" Text="Searching..." TextColor="#4A5280"/>
             </VerticalStackLayout>
 
-            <!-- weather card -->
-        <Border Style="{StaticResource CardStyle}" BackgroundColor="#FF9191E7">
-            <Grid ColumnDefinitions="*,110" ColumnSpacing="12">
+            <!-- Weather Card -->
+            <Border Style="{StaticResource CardStyle}" BackgroundColor="#FF9191E7">
+                <Grid ColumnDefinitions="*,155" ColumnSpacing="14">
 
-                <VerticalStackLayout Spacing="6">
-                    <Label x:Name="LBLTemp" Text="--" Style="{StaticResource BigTempStyle}"/>
-                    <Label x:Name="LBLCurrent" Text="Current weather..."/>
-                </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+                        <Label x:Name="LBLTemp" Text="--" Style="{StaticResource BigTempStyle}"/>
+                        <Label x:Name="LBLCurrent" Text="Current weather..." Style="{StaticResource BigTempStyle}" FontSize="20"/>
+                    </VerticalStackLayout>
 
-                <!-- character space -->
-                <Border Grid.Column="1" 
-                        Stroke="#1B1F3B" StrokeThickness="3"
-                        BackgroundColor="#DCEBFF"
-                        VerticalOptions="Fill">
-                    <!-- character space -->
-                    <Border Grid.Column="1" 
-                            Stroke="#1B1F3B" StrokeThickness="3"
+                    <!-- Character Portrait Box -->
+                    <Border Grid.Column="1"
+                            Stroke="#1B1F3B"
+                            StrokeThickness="3"
                             BackgroundColor="#DCEBFF"
                             Padding="0"
-                            VerticalOptions="Fill">
+                            WidthRequest="155"
+                            HeightRequest="155"
+                            VerticalOptions="Center">
                         <Image x:Name="IMGCharacter"
-                            Source="cat_clear_sky.jpeg"
-                            Aspect="AspectFill"
-                            HorizontalOptions="Fill"
-                            VerticalOptions="Fill"/>
+                               Aspect="AspectFill"
+                               HorizontalOptions="Fill"
+                               VerticalOptions="Fill"/>
                     </Border>
-                </Border>
-            </Grid>
-        </Border>
+
+                </Grid>
+            </Border>
             
             <!-- Next 5 Days Forecast Card -->
             <Border Style="{StaticResource CardStyle}" BackgroundColor="White">
