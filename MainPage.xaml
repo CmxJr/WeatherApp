@@ -98,8 +98,18 @@
                         Stroke="#1B1F3B" StrokeThickness="3"
                         BackgroundColor="#DCEBFF"
                         VerticalOptions="Fill">
-                    <Label Text="🐱" FontSize="48"
-                        HorizontalOptions="Center" VerticalOptions="Center"/>
+                    <!-- character space -->
+                    <Border Grid.Column="1" 
+                            Stroke="#1B1F3B" StrokeThickness="3"
+                            BackgroundColor="#DCEBFF"
+                            Padding="0"
+                            VerticalOptions="Fill">
+                        <Image x:Name="IMGCharacter"
+                            Source="cat_clear_sky.jpeg"
+                            Aspect="AspectFill"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Fill"/>
+                    </Border>
                 </Border>
             </Grid>
         </Border>

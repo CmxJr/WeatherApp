@@ -129,6 +129,9 @@ public partial class MainPage : ContentPage
 				LBLCurrent.Text = GetDescription(data.current.weather_code)
 					+ $"\n{data.current.temperature_2m:F1} °C "
 					+ $"(feels like {data.current.apparent_temperature:F1} °C)";
+
+				// Updates the character image based on current weather code
+    			IMGCharacter.Source = GetCharacterImage(data.current.weather_code);
 			}
 		if (data?.daily?.time != null)
 			{
@@ -191,6 +194,31 @@ private string GetDescription(int code)
         default: return "Unknown";
     }
 }
+
+// Combines the saved character ("cat" or "robot") with the weather code to pick the right image
+private string GetCharacterImage(int code)
+{
+    // Reads the chosen character from local storage (defaults to "cat")
+    string character = Preferences.Get("SelectedCharacter", "cat");
+
+    string weatherSuffix = code switch
+    {
+        0 => "clear_sky",
+        1 or 2 => "partly_cloudy",
+        3 => "overcast",
+        45 or 48 => "fog",
+        51 or 53 or 55 => "drizzle",
+        61 or 63 or 65 => "rain",
+        71 or 73 or 75 => "snow",
+        80 or 81 or 82 => "rain_showers",
+        95 or 96 or 99 => "storm",
+        _ => "unknown"
+    };
+
+    return $"{character}_{weatherSuffix}.jpeg";
+}
+
+
 
 
 
