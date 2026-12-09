@@ -7,42 +7,58 @@ public partial class MainPage : ContentPage
 	public MainPage()
 	{
 		InitializeComponent();
-		_ = GetLocation();
+	}
+
+	// Runs automatically every time the page appears on the screen
+	protected override async void OnAppearing()
+	{
+		base.OnAppearing();
+		await GetLocation();
 	}
 
 
 
 
-
+// Gets the device's GPS coordinates and converts them into a city name
 	public async Task GetLocation()
 	{
 		try
 		{
 			LBLLocation.Text = "Searching for current location...";
-			await Task.Delay(1000);
+			//await Task.Delay(1000);
+			var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
+			if (status != PermissionStatus.Granted)
+			{ // Ask the user for location permission if not granted yet
+				status = await Permissions.RequestAsync<Permissions.LocationWhenInUse>();
+			}
+			if (status != PermissionStatus.Granted)
+			{// Stop here if the user denied the permission
+				LBLLocation.Text = "Location permission denied.";
+				return;
+			}
+			// First, try to get the last known location from cache (fast on Mac/mobile)
+			Location? location = await Geolocation.GetLastKnownLocationAsync();
 
-
-			var request = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromSeconds(10));
-			Location? location = await Geolocation.GetLocationAsync(request);
-			
-
-			
+				if (location == null)
+				{// If there is no cached location, request a fresh one (15-second timeout)
+				var request = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromSeconds(15));
+				location = await Geolocation.GetLocationAsync(request);
+				}
 
 			if (location != null)
-			{
+			{	// Convert latitude and longitude into human-readable place names
 				var localNames = await Geocoding.GetPlacemarksAsync(location);
 				var localName = localNames?.FirstOrDefault();
-
+				// Safely get city, region, and country (use empty string if null)
 				string city = localName?.Locality ?? localName?.SubAdminArea ?? "";
 				string region = localName?.AdminArea ?? "";
 				string country = localName?.CountryName ?? "";
-
+				// Update the location labels on the screen
 				LBLLocation.Text =$"\n{city}, {region}, {country}";
-
 				CityLabel.Text = $"{city}";
 			
 				
-				//calling getweather
+				//calling getweather(latitude,longitude)
 				await GetWeather(location.Latitude, location.Longitude);
 			}
 			else
@@ -74,23 +90,23 @@ public partial class MainPage : ContentPage
         // InvariantCulture: força o ponto decimal. Num computador em português, "53,27" quebraria a URL.
         string lat = latitude.ToString("F4", CultureInfo.InvariantCulture);
         string lon = longitude.ToString("F4", CultureInfo.InvariantCulture);
-
+		// Build the API request URL with current and 7-day daily parameters
         string url = "https://api.open-meteo.com/v1/forecast"
             + $"?latitude={lat}&longitude={lon}"
             + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m"
             + "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max"
             + "&forecast_days=7&timezone=auto";
-
+		// Local file path to save the weather JSON for offline use
         string fileName = Path.Combine(FileSystem.Current.AppDataDirectory, "weather.json");
 		string json;
 		try
-		{
+		{	// Download fresh weather data from the internet and save it locally
 			json = await App.Http.GetStringAsync(url);
 			File.WriteAllText(fileName, json);   // store the new verstion
 		}
 		catch (HttpRequestException)
 		{
-			if (File.Exists(fileName))
+			if (File.Exists(fileName))// If offline, try loading the last saved weather file
 			{
 				json = File.ReadAllText(fileName);   // no connection, uses the last version available
 				LBLForecast.Text = "(offline: showing saved data)";
@@ -101,27 +117,34 @@ public partial class MainPage : ContentPage
 				return;
 			}
 		}
-        WeatherData data = JsonSerializer.Deserialize<WeatherData>(json);
+		// Convert the JSON text into C# WeatherData objects
+        WeatherData? data = JsonSerializer.Deserialize<WeatherData>(json);
 
-		// Updating labels Ceulsius
-		LBLTemp.Text = $"{data.current.temperature_2m:F1}°C";
+		if (data?.current != null)
+			{
+				// Display the main temperature in Celsius
+				LBLTemp.Text = $"{data.current.temperature_2m:F1}°C";
 
-		// Updating label, using the GetDescription method to convert the weather code into description
+				// Display weather condition text and "feels like" temperature
+				LBLCurrent.Text = GetDescription(data.current.weather_code)
+					+ $"\n{data.current.temperature_2m:F1} °C "
+					+ $"(feels like {data.current.apparent_temperature:F1} °C)";
+			}
+		if (data?.daily?.time != null)
+			{
+				// Build the 7-day forecast text line by line
+				string forecast = "";
 
-        LBLCurrent.Text = GetDescription(data.current.weather_code)
-   		 + $"\n{data.current.temperature_2m:F1} °C "
-    	+ $"(feels like {data.current.apparent_temperature:F1} °C)";
+				for (int i = 0; i < data.daily.time.Count; i++)
+				{
+					forecast += $"{data.daily.time[i]}:  "
+						+ GetDescription(data.daily.weather_code[i]) + "  "
+						+ $"{data.daily.temperature_2m_min[i]:F0}° / {data.daily.temperature_2m_max[i]:F0}°C"
+						+ $"  wind {data.daily.wind_speed_10m_max[i]:F0} km/h\n";
+				}
 
-        string forecast = "";
-
-        for (int i = 0; i < data.daily.time.Count; i++)
-        {
-            forecast += $"{data.daily.time[i]}:  "
-    		+ GetDescription(data.daily.weather_code[i]) + "  "
-   	 		+ $"{data.daily.temperature_2m_min[i]:F0}° / {data.daily.temperature_2m_max[i]:F0}°C"
-                + $"  wind {data.daily.wind_speed_10m_max[i]:F0} km/h\n";
-        }
-        LBLForecast.Text += forecast;
+				LBLForecast.Text += forecast;
+			}
     }
     catch (HttpRequestException)
     {
