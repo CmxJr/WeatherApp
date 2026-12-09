@@ -132,18 +132,26 @@ public partial class MainPage : ContentPage
 			}
 		if (data?.daily?.time != null)
 			{
-				// Build the 7-day forecast text line by line
-				string forecast = "";
+				var rows = new List<ForecastRow>();
+        		int daysCount = Math.Min(5, data.daily.time.Count);
 
-				for (int i = 0; i < data.daily.time.Count; i++)
-				{
-					forecast += $"{data.daily.time[i]}:  "
-						+ GetDescription(data.daily.weather_code[i]) + "  "
-						+ $"{data.daily.temperature_2m_min[i]:F0}° / {data.daily.temperature_2m_max[i]:F0}°C"
-						+ $"  wind {data.daily.wind_speed_10m_max[i]:F0} km/h\n";
-				}
+        for (int i = 0; i < daysCount; i++)
+        {
+            // Converts "2026-12-09" into short day name ("Wed", "Thu", etc.)
+            DateTime date = DateTime.Parse(data.daily.time[i], CultureInfo.InvariantCulture);
+            string dayName = date.ToString("ddd", CultureInfo.InvariantCulture);
 
-				LBLForecast.Text += forecast;
+            rows.Add(new ForecastRow
+            {
+                DayName = dayName,
+                TempRange = $"{data.daily.temperature_2m_max[i]:F0}° / {data.daily.temperature_2m_min[i]:F0}°",
+                RainChance = $"{data.daily.precipitation_probability_max[i]}%",
+                WindSpeed = $"{data.daily.wind_speed_10m_max[i]:F0} km/h"
+            });
+        }
+
+        // Sends the 5 rows to the XAML table
+        BindableLayout.SetItemsSource(ForecastList, rows);
 			}
     }
     catch (HttpRequestException)

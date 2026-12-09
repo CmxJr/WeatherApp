@@ -104,7 +104,42 @@
             </Grid>
         </Border>
             
-            <Label x:Name="LBLForecast" Text="Loading forecast..."/>
+            <!-- Next 5 Days Forecast Card -->
+            <Border Style="{StaticResource CardStyle}" BackgroundColor="White">
+                <VerticalStackLayout Spacing="8">
+
+                    <Label Text="NEXT 5 DAYS" Style="{StaticResource TitleStyle}"/>
+
+                    <!-- Table Headers -->
+                    <Grid ColumnDefinitions="60,*,65,80" Padding="0,4">
+                        <Label Grid.Column="0" Text="Day" TextColor="#5C6B9C" FontSize="14"/>
+                        <Label Grid.Column="1" Text="Max / Min" TextColor="#5C6B9C" FontSize="14" HorizontalTextAlignment="Center"/>
+                        <Label Grid.Column="2" Text="Rain" TextColor="#5C6B9C" FontSize="14" HorizontalTextAlignment="End"/>
+                        <Label Grid.Column="3" Text="Wind" TextColor="#5C6B9C" FontSize="14" HorizontalTextAlignment="End"/>
+                    </Grid>
+
+                    <!-- Table Rows (generated from C# list) -->
+                    <VerticalStackLayout x:Name="ForecastList" Spacing="0">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <VerticalStackLayout>
+                                    <Grid ColumnDefinitions="60,*,65,80" Padding="0,10">
+                                        <Label Grid.Column="0" Text="{Binding DayName}" FontAttributes="Bold" TextColor="#1B1F3B"/>
+                                        <Label Grid.Column="1" Text="{Binding TempRange}" HorizontalTextAlignment="Center" TextColor="#1B1F3B"/>
+                                        <Label Grid.Column="2" Text="{Binding RainChance}" HorizontalTextAlignment="End" TextColor="#1B1F3B"/>
+                                        <Label Grid.Column="3" Text="{Binding WindSpeed}" HorizontalTextAlignment="End" TextColor="#1B1F3B"/>
+                                    </Grid>
+                                    <BoxView HeightRequest="1" Color="#DCEBFF"/>
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
+                    <!-- Status label for offline mode -->
+                    <Label x:Name="LBLForecast" Text="" FontSize="13" TextColor="#5C6B9C"/>
+
+                </VerticalStackLayout>
+            </Border>
 
             
 
