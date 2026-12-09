@@ -6,6 +6,17 @@
 
        <ContentPage.Resources>
     <ResourceDictionary>
+        <!-- Top bar buttons -->
+        <Style x:Key="TopButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="TextColor" Value="#1B1F3B" />
+            <Setter Property="FontFamily" Value="PixelText" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="BorderColor" Value="#1B1F3B" />
+            <Setter Property="BorderWidth" Value="3" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="HeightRequest" Value="44" />
+        </Style>
         <!-- labels -->
         <Style x:Key="TitleStyle" TargetType="Label">
             <Setter Property="FontSize" Value="22" />
@@ -45,6 +56,27 @@
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="20" BackgroundColor="#FFC4CFED">
+            <!-- Top Navigation Bar -->
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10">
+                <Button Grid.Column="0"
+                        x:Name="BTNProfile"
+                        Text="👤"
+                        WidthRequest="46"
+                        Style="{StaticResource TopButtonStyle}"
+                        Clicked="BTNProfile_Clicked"/>
+
+                <Button Grid.Column="1"
+                        x:Name="BTNLocations"
+                        Text="★ LOCALS"
+                        Style="{StaticResource TopButtonStyle}"
+                        Clicked="BTNLocations_Clicked"/>
+
+                <Button Grid.Column="3"
+                        x:Name="BTNConfig"
+                        Text="CONFIG"
+                        Style="{StaticResource TopButtonStyle}"
+                        Clicked="BTNConfig_Clicked"/>
+            </Grid>
 
                     <!-- City country labels -->
             <VerticalStackLayout Spacing="6">

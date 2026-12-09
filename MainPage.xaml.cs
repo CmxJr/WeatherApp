@@ -201,4 +201,19 @@ private string GetDescription(int code)
 		// Implementation for compare weather button
 	}
 
+	private async void BTNProfile_Clicked(object? sender, EventArgs e)
+	{
+		await DisplayAlertAsync("Profile", "Profile screen coming soon.", "OK");
+	}
+
+	private async void BTNLocations_Clicked(object? sender, EventArgs e)
+	{
+		await GetLocation();
+	}
+
+	private async void BTNConfig_Clicked(object? sender, EventArgs e)
+	{
+		await DisplayAlertAsync("Config", "Settings screen coming soon.", "OK");
+	}
+
 }
