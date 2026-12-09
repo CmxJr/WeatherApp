@@ -41,7 +41,7 @@ public partial class MainPage : ContentPage
 
 				if (location == null)
 				{// If there is no cached location, request a fresh one (15-second timeout)
-				var request = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromSeconds(15));
+				var request = new GeolocationRequest(GeolocationAccuracy.Medium, TimeSpan.FromSeconds(15));
 				location = await Geolocation.GetLocationAsync(request);
 				}
 

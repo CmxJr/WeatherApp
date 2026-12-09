@@ -49,7 +49,7 @@
             <Setter Property="Stroke" Value="#1B1F3B"/>
             <Setter Property="StrokeThickness" Value="3"/>
             <Setter Property="Padding" Value="12"/>
-            <Setter Property="BackgroundColor" Value="{StaticResource CardBackground}"/>
+            <Setter Property="BackgroundColor" Value="white"/>
         </Style>
     </ResourceDictionary>
 </ContentPage.Resources>
