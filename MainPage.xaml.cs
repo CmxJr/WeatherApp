@@ -245,7 +245,7 @@ private string GetCharacterImage(int code)
 
 	private async void BTNLocations_Clicked(object? sender, EventArgs e)
 	{
-		await GetLocation();
+		await Shell.Current.GoToAsync(nameof(FavoritesPage));
 	}
 
 	private async void BTNConfig_Clicked(object? sender, EventArgs e)

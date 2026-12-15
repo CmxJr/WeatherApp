@@ -7,5 +7,7 @@ public partial class AppShell : Shell
 		InitializeComponent();
 		Routing.RegisterRoute(nameof(ActivityPlannerPage), typeof(ActivityPlannerPage));
 		Routing.RegisterRoute(nameof(ComparePage), typeof(ComparePage));
+		Routing.RegisterRoute(nameof(FavoritesPage), typeof(FavoritesPage));
+
 	}
 }
