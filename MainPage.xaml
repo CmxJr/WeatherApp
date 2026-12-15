@@ -177,11 +177,6 @@
                 Style="{StaticResource MainButtonStyle}"
                 Clicked="BTNCompare_Clicked"/>
 
-                <VerticalStackLayout Spacing="6">
-
-                    
-                </VerticalStackLayout>
-
                 
             </Grid>
         </Border>
