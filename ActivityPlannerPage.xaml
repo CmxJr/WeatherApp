@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="WeatherAppTutorial.ActivityPlannerPage">
+             x:Class="WeatherAppTutorial.ActivityPlannerPage"
+             Title=""
+             Shell.BackgroundColor="#FFC4CFED"
+             Shell.ForegroundColor="#1B1F3B">
 
              <ContentPage.Resources>
     <ResourceDictionary>
@@ -57,27 +60,44 @@
 
 
 <ScrollView>
-    <VerticalStackLayout Padding ="20">
+    <VerticalStackLayout Padding ="20" BackgroundColor="#FFC4CFED">
         <!-- Top Navigation Bar -->
-            <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10">
+            <Grid   ColumnDefinitions="*,Auto" 
+                    RowDefinitions="Auto,Auto">
+
                 <Button Grid.Column="0"
+                        Grid.Row="0"
                         x:Name="BTNProfile"
                         Text="👤"
                         WidthRequest="46"
                         Style="{StaticResource TopButtonStyle}"
                         Clicked="BTNProfile_Clicked"/>
-                        
-                <Button Grid.Column="3"
+
+                <Button Grid.Column="1"
+                        Grid.Row="0"
                         x:Name="BTNConfig"
                         Text="CONFIG"
                         Style="{StaticResource TopButtonStyle}"
                         Clicked="BTNConfig_Clicked"/>
+
+                <!-- Main labels -->
+                 <Label Grid.Column="0"
+                        Grid.Row="1"
+                        x:Name="activityLabel"
+                        Text="Activity Planner"
+                        Style="{StaticResource CityStyle}"/>
+
+                <Button Grid.Column="1" 
+                        Grid.Row="1"
+                        x:Name="BTNNewActivity" 
+                        Text="+" TextColor="#4A5280" 
+                        Style="{StaticResource 
+                        TopButtonStyle}" 
+                        Clicked="BTNNewActivity_Clicked"/>
+
+
             </Grid>
-            <!-- Main Label labels -->
-             <VerticalStackLayout Spacing="6">
-                <Label x:Name="activityLabel" Text="Activity Planner" Style="{StaticResource CityStyle}"/>
-                <Button x:Name="BTNNewActivity" Text="+" TextColor="#4A5280" Style="{StaticResource TopButtonStyle}" Clicked="BTNNewActivity_Clicked"/>
-            </VerticalStackLayout>
+            
 
         <Label Text="Activity Planner" 
                 HorizontalOptions="Center" />
