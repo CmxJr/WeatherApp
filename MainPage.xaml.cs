@@ -235,7 +235,7 @@ private string GetCharacterImage(int code)
 
 	private async void BTNCompare_Clicked(object? sender, EventArgs e)
 	{
-		// Implementation for compare weather button
+		await Shell.Current.GoToAsync(nameof(ComparePage));
 	}
 
 	private async void BTNProfile_Clicked(object? sender, EventArgs e)
