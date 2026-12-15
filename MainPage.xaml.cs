@@ -13,7 +13,10 @@ public partial class MainPage : ContentPage
 	protected override async void OnAppearing()
 	{
 		base.OnAppearing();
+		//get saved character from preferences and set the image source accordingly
 		string character = Preferences.Get("SelectedCharacter", "cat");
+		//get saved weather unit
+		//get saved profile picture pathway
     	IMGCharacter.Source = $"{character}_profile.jpeg";
 		await GetLocation();
 	}
