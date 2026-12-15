@@ -230,7 +230,7 @@ private string GetCharacterImage(int code)
 
 	private async void BTNActivitPlanner_Clicked(object? sender, EventArgs e)
 	{
-		// Implementation for activity planner button
+		await Shell.Current.GoToAsync(nameof(ActivityPlannerPage));
 	}
 
 	private async void BTNCompare_Clicked(object? sender, EventArgs e)
