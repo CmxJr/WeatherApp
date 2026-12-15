@@ -3,8 +3,85 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WeatherAppTutorial.ActivityPlannerPage">
 
+             <ContentPage.Resources>
+    <ResourceDictionary>
+        <!-- Top bar buttons -->
+        <Style x:Key="TopButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="TextColor" Value="#1B1F3B" />
+            <Setter Property="FontFamily" Value="PixelText" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="BorderColor" Value="#1B1F3B" />
+            <Setter Property="BorderWidth" Value="3" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="HeightRequest" Value="44" />
+        </Style>
+        <!-- labels -->
+        <Style x:Key="TitleStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontFamily" Value="PixelText" />
+            <Setter Property="TextColor" Value="#1B1F3B" />
+        </Style>
+        <!-- city names -->
+        <Style x:Key="CityStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="40" />
+            <Setter Property="TextColor" Value="#1B1F3B" />
+            <Setter Property="FontFamily" Value="PixelTitle" />
+        </Style>
+        <!-- Ceulcius -->
+        <Style x:Key="BigTempStyle" TargetType="Label">
+            <Setter Property="FontFamily" Value="PixelTitle" />
+            <Setter Property="FontSize" Value="44" />
+            <Setter Property="TextColor" Value="#1B1F3B" />
+        </Style>
+        <!-- buttons -->
+        <Style x:Key="MainButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#FFEFC144" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontFamily" Value="PixelText" />
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="BorderColor" Value="#1B1F3B" />
+            <Setter Property="BorderWidth" Value="3" />
+            <Setter Property="CornerRadius" Value="0" />
+        </Style>
+
+        <!--! Card -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Stroke" Value="#1B1F3B"/>
+            <Setter Property="StrokeThickness" Value="3"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="BackgroundColor" Value="white"/>
+        </Style>
+    </ResourceDictionary>
+</ContentPage.Resources>
+
+
+<ScrollView>
     <VerticalStackLayout Padding ="20">
+        <!-- Top Navigation Bar -->
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10">
+                <Button Grid.Column="0"
+                        x:Name="BTNProfile"
+                        Text="👤"
+                        WidthRequest="46"
+                        Style="{StaticResource TopButtonStyle}"
+                        Clicked="BTNProfile_Clicked"/>
+                        
+                <Button Grid.Column="3"
+                        x:Name="BTNConfig"
+                        Text="CONFIG"
+                        Style="{StaticResource TopButtonStyle}"
+                        Clicked="BTNConfig_Clicked"/>
+            </Grid>
+            <!-- Main Label labels -->
+             <VerticalStackLayout Spacing="6">
+                <Label x:Name="activityLabel" Text="Activity Planner" Style="{StaticResource CityStyle}"/>
+                <Button x:Name="BTNNewActivity" Text="+" TextColor="#4A5280" Style="{StaticResource TopButtonStyle}" Clicked="BTNNewActivity_Clicked"/>
+            </VerticalStackLayout>
+
         <Label Text="Activity Planner" 
                 HorizontalOptions="Center" />
     </VerticalStackLayout>
+</ScrollView>
+
 </ContentPage>
