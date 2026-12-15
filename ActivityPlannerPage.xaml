@@ -62,45 +62,32 @@
 <ScrollView>
     <VerticalStackLayout Padding ="20" BackgroundColor="#FFC4CFED">
         <!-- Top Navigation Bar -->
-            <Grid   ColumnDefinitions="*,Auto" 
-                    RowDefinitions="Auto,Auto">
-
-                <Button Grid.Column="0"
-                        Grid.Row="0"
-                        x:Name="BTNProfile"
-                        Text="👤"
-                        WidthRequest="46"
-                        Style="{StaticResource TopButtonStyle}"
-                        Clicked="BTNProfile_Clicked"/>
-
-                <Button Grid.Column="1"
-                        Grid.Row="0"
-                        x:Name="BTNConfig"
-                        Text="CONFIG"
-                        Style="{StaticResource TopButtonStyle}"
-                        Clicked="BTNConfig_Clicked"/>
+            <Grid   ColumnDefinitions="*,Auto">
 
                 <!-- Main labels -->
                  <Label Grid.Column="0"
-                        Grid.Row="1"
                         x:Name="activityLabel"
                         Text="Activity Planner"
+                        VerticalOptions="Center"
                         Style="{StaticResource CityStyle}"/>
 
                 <Button Grid.Column="1" 
-                        Grid.Row="1"
                         x:Name="BTNNewActivity" 
-                        Text="+" TextColor="#4A5280" 
+                        Text="+" 
                         Style="{StaticResource 
-                        TopButtonStyle}" 
+                        MainButtonStyle}"
+                        FontSize="30"
+                        Padding="0"
+                        WidthRequest="48"
+                        HeightRequest="48"
+                        VerticalOptions="Center"
                         Clicked="BTNNewActivity_Clicked"/>
 
 
             </Grid>
             
 
-        <Label Text="Activity Planner" 
-                HorizontalOptions="Center" />
+        
     </VerticalStackLayout>
 </ScrollView>
 
