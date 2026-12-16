@@ -11,6 +11,7 @@ public class CityLocation : INotifyPropertyChanged
     public string City { get; set; } = ""; //Inicial value to avoid null reference exceptions
     public double Latitude { get; set; }
     public double Longitude { get; set; }
+    public string Country { get; set; } = "";
 
     // UI-only state
     //JsonIgnore attribute to prevent serialization of the IsFavorite property
@@ -40,9 +41,10 @@ public class CityLocation : INotifyPropertyChanged
     }
 
     // Convenience constructor used to populate the predefined city list
-    public CityLocation(string city, double latitude, double longitude)
+    public CityLocation(string city, string country,double latitude, double longitude)
     {
         City = city;
+        Country = country;
         Latitude = latitude;
         Longitude = longitude;
     }
