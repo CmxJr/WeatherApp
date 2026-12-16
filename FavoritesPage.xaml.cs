@@ -11,5 +11,11 @@ public partial class FavoritesPage : ContentPage
 		await DisplayAlertAsync("Add New City", "Add new city screen coming soon.", "OK");
 	}
 
+    private async void BTNToggleFavourite_Clicked(object? sender, EventArgs e)
+	{
+		await DisplayAlertAsync("Toggle Favourite", "Favourite toggled.", "OK");
+	}
+
+
    
 }
