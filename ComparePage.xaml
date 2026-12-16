@@ -2,88 +2,83 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WeatherAppTutorial.ComparePage"
-             Title="">
+             Title=""
+             BackgroundColor="#FFC4CFED">
 
-             <ContentPage.Resources>
-    <ResourceDictionary>
-        <!-- Top bar buttons -->
-        <Style x:Key="TopButtonStyle" TargetType="Button">
-            <Setter Property="BackgroundColor" Value="White" />
-            <Setter Property="TextColor" Value="#1B1F3B" />
-            <Setter Property="FontFamily" Value="PixelText" />
-            <Setter Property="FontSize" Value="18" />
-            <Setter Property="BorderColor" Value="#1B1F3B" />
-            <Setter Property="BorderWidth" Value="3" />
-            <Setter Property="CornerRadius" Value="0" />
-            <Setter Property="HeightRequest" Value="44" />
-        </Style>
-        <!-- labels -->
-        <Style x:Key="TitleStyle" TargetType="Label">
-            <Setter Property="FontSize" Value="22" />
-            <Setter Property="FontFamily" Value="PixelText" />
-            <Setter Property="TextColor" Value="#1B1F3B" />
-        </Style>
-        <!-- city names -->
-        <Style x:Key="CityStyle" TargetType="Label">
-            <Setter Property="FontSize" Value="40" />
-            <Setter Property="TextColor" Value="#1B1F3B" />
-            <Setter Property="FontFamily" Value="PixelTitle" />
-        </Style>
-        <!-- Ceulcius -->
-        <Style x:Key="BigTempStyle" TargetType="Label">
-            <Setter Property="FontFamily" Value="PixelTitle" />
-            <Setter Property="FontSize" Value="44" />
-            <Setter Property="TextColor" Value="#1B1F3B" />
-        </Style>
-        <!-- buttons -->
-        <Style x:Key="MainButtonStyle" TargetType="Button">
-            <Setter Property="BackgroundColor" Value="#FFEFC144" />
-            <Setter Property="TextColor" Value="White" />
-            <Setter Property="FontFamily" Value="PixelText" />
-            <Setter Property="FontSize" Value="22" />
-            <Setter Property="BorderColor" Value="#1B1F3B" />
-            <Setter Property="BorderWidth" Value="3" />
-            <Setter Property="CornerRadius" Value="0" />
-        </Style>
+            <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="TitleStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="FontFamily" Value="PixelText" />
+                <Setter Property="TextColor" Value="#1B1F3B" />
+            </Style>
+            <Style x:Key="CityStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="34" />
+                <Setter Property="TextColor" Value="#1B1F3B" />
+                <Setter Property="FontFamily" Value="PixelTitle" />
+            </Style>
+            <Style x:Key="BigTempStyle" TargetType="Label">
+                <Setter Property="FontFamily" Value="PixelTitle" />
+                <Setter Property="FontSize" Value="40" />
+                <Setter Property="TextColor" Value="#1B1F3B" />
+            </Style>
+            <Style x:Key="MainButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#FFEFC144" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontFamily" Value="PixelText" />
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="BorderColor" Value="#1B1F3B" />
+                <Setter Property="BorderWidth" Value="3" />
+                <Setter Property="CornerRadius" Value="0" />
+            </Style>
+            <Style x:Key="CardStyle" TargetType="Border">
+                <Setter Property="Stroke" Value="#1B1F3B"/>
+                <Setter Property="StrokeThickness" Value="3"/>
+                <Setter Property="Padding" Value="12"/>
+                <Setter Property="BackgroundColor" Value="White"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
 
-        <!--! Card -->
-        <Style x:Key="CardStyle" TargetType="Border">
-            <Setter Property="Stroke" Value="#1B1F3B"/>
-            <Setter Property="StrokeThickness" Value="3"/>
-            <Setter Property="Padding" Value="12"/>
-            <Setter Property="BackgroundColor" Value="white"/>
-        </Style>
-    </ResourceDictionary>
-</ContentPage.Resources>
+    <!-- Row 0: Fixed Base City Bar | Row 1: Scrollable Second City Comparison -->
+    <Grid RowDefinitions="Auto,*" BackgroundColor="#FFC4CFED">
 
+    <!-- FIXED TOP BAR: Base City (loaded from MainPage's weather.json) -->
+        <Border Grid.Row="0"
+                BackgroundColor="#FF9191E7"
+                Stroke="#1B1F3B"
+                StrokeThickness="3"
+                Padding="14,10"
+                Margin="20,12,20,0">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="2">
+                    <Label Text="CURRENT LOCATION (BASE)"
+                           FontFamily="PixelText"
+                           FontSize="13"
+                           TextColor="#FFEFC144" />
+                    <Label x:Name="BaseCityLabel"
+                           Text="Loading..."
+                           FontFamily="PixelTitle"
+                           FontSize="20"
+                           TextColor="White" />
+                    <Label x:Name="BaseConditionLabel"
+                           Text="--"
+                           FontFamily="PixelText"
+                           FontSize="14"
+                           TextColor="#FFC4CFED" />
+                </VerticalStackLayout>
 
-<ScrollView>
-    <VerticalStackLayout Padding ="20" BackgroundColor="#FFC4CFED">
-        <!-- Top Navigation Bar -->
-            <Grid   ColumnDefinitions="*,Auto">
-
-                <!-- Main labels -->
-                 <Label Grid.Column="0"
-                        x:Name="compareLabel"
-                        Text="Compare cities"
-                        VerticalOptions="Center"
-                        Style="{StaticResource CityStyle}"/>
-
-                <Button Grid.Column="1" 
-                        x:Name="BTNCompare" 
-                        Text="Search city" 
-                        Style="{StaticResource 
-                        MainButtonStyle}"
-                        FontSize="30"
-                        VerticalOptions="Center"
-                        Clicked="BTNCompare_Clicked"/>
-
-
+                <Label x:Name="BaseTempLabel"
+                       Grid.Column="1"
+                       Text="--°C"
+                       FontFamily="PixelTitle"
+                       FontSize="26"
+                       TextColor="#FFEFC144"
+                       LineBreakMode="NoWrap"
+                       VerticalOptions="Center" />
             </Grid>
-            
+        </Border>
 
-        
-    </VerticalStackLayout>
-</ScrollView>
-
+    </Grid>
+    
 </ContentPage>

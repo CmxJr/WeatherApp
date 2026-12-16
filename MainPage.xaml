@@ -100,7 +100,7 @@
                                 <Label.FontSize>
                                     <OnPlatform x:TypeArguments="x:Double">
                                         <On Platform="Android" Value="34" />
-                                        <On Platform="Default" Value="44" />
+                                        <On Platform="Default" Value="34" />
                                     </OnPlatform>
                                 </Label.FontSize>
                             </Label>

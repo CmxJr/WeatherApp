@@ -61,6 +61,8 @@ public partial class MainPage : ContentPage
 				// Update the location labels on the screen
 				LBLLocation.Text =$"\n{city}, {region}, {country}";
 				CityLabel.Text = $"{city}";
+				// Save the current city name in local storage for compare page use
+				Preferences.Set("CurrentCityName", city);
 			
 				
 				//calling getweather(latitude,longitude)
@@ -170,7 +172,7 @@ public partial class MainPage : ContentPage
         await DisplayAlertAsync("Error loading weather", ex.Message, "OK");
     }
 }
-private string GetDescription(int code)
+public static string GetDescription(int code)
 {
     switch (code)
     {
@@ -200,7 +202,7 @@ private string GetDescription(int code)
 }
 
 // Combines the saved character ("cat" or "robot") with the weather code to pick the right image
-private string GetCharacterImage(int code)
+public static string GetCharacterImage(int code)
 {
     // Reads the chosen character from local storage (defaults to "cat")
     string character = Preferences.Get("SelectedCharacter", "cat");
