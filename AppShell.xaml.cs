@@ -8,6 +8,8 @@ public partial class AppShell : Shell
 		Routing.RegisterRoute(nameof(ActivityPlannerPage), typeof(ActivityPlannerPage));
 		Routing.RegisterRoute(nameof(ComparePage), typeof(ComparePage));
 		Routing.RegisterRoute(nameof(FavoritesPage), typeof(FavoritesPage));
+		Routing.RegisterRoute(nameof(SettingsPage), typeof(SettingsPage));
+		Routing.RegisterRoute(nameof(ProfilePage), typeof(ProfilePage));
 
 	}
 }

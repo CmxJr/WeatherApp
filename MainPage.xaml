@@ -77,7 +77,7 @@
 
                 <Button Grid.Column="3"
                         x:Name="BTNConfig"
-                        Text="CONFIG"
+                        Text="⚙️"
                         Style="{StaticResource TopButtonStyle}"
                         Clicked="BTNConfig_Clicked"/>
             </Grid>

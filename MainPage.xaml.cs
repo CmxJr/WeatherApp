@@ -245,7 +245,7 @@ public static string GetCharacterImage(int code)
 
 	private async void BTNProfile_Clicked(object? sender, EventArgs e)
 	{
-		await DisplayAlertAsync("Profile", "Profile screen coming soon.", "OK");
+		await Shell.Current.GoToAsync(nameof(ProfilePage));
 	}
 
 	private async void BTNLocations_Clicked(object? sender, EventArgs e)
@@ -255,7 +255,7 @@ public static string GetCharacterImage(int code)
 
 	private async void BTNConfig_Clicked(object? sender, EventArgs e)
 	{
-		await DisplayAlertAsync("Config", "Settings screen coming soon.", "OK");
+		await Shell.Current.GoToAsync(nameof(SettingsPage));
 	}
 
 }
