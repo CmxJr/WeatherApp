@@ -7,38 +7,73 @@
 
             <ContentPage.Resources>
         <ResourceDictionary>
-            <Style x:Key="TitleStyle" TargetType="Label">
-                <Setter Property="FontSize" Value="22" />
-                <Setter Property="FontFamily" Value="PixelText" />
-                <Setter Property="TextColor" Value="#1B1F3B" />
-            </Style>
-            <Style x:Key="CityStyle" TargetType="Label">
-                <Setter Property="FontSize" Value="34" />
-                <Setter Property="TextColor" Value="#1B1F3B" />
-                <Setter Property="FontFamily" Value="PixelTitle" />
-            </Style>
-            <Style x:Key="BigTempStyle" TargetType="Label">
-                <Setter Property="FontFamily" Value="PixelTitle" />
-                <Setter Property="FontSize" Value="40" />
-                <Setter Property="TextColor" Value="#1B1F3B" />
-            </Style>
             <Style x:Key="MainButtonStyle" TargetType="Button">
                 <Setter Property="BackgroundColor" Value="#FFEFC144" />
-                <Setter Property="TextColor" Value="White" />
+                <Setter Property="TextColor" Value="#1B1F3B" />
                 <Setter Property="FontFamily" Value="PixelText" />
-                <Setter Property="FontSize" Value="22" />
+                <Setter Property="FontSize" Value="20" />
                 <Setter Property="BorderColor" Value="#1B1F3B" />
                 <Setter Property="BorderWidth" Value="3" />
                 <Setter Property="CornerRadius" Value="0" />
             </Style>
-            <Style x:Key="CardStyle" TargetType="Border">
-                <Setter Property="Stroke" Value="#1B1F3B"/>
-                <Setter Property="StrokeThickness" Value="3"/>
-                <Setter Property="Padding" Value="12"/>
-                <Setter Property="BackgroundColor" Value="White"/>
-            </Style>
         </ResourceDictionary>
     </ContentPage.Resources>
+
+    <VerticalStackLayout Padding="20"
+                         Spacing="24"
+                         VerticalOptions="Center"
+                         HorizontalOptions="Center">
+
+        <!-- Title -->
+        <Label Text="Profile Picture"
+               FontFamily="PixelTitle"
+               FontSize="26"
+               TextColor="#1B1F3B"
+               HorizontalOptions="Center" />
+
+        <!-- Square Profile Picture Frame with Black Border -->
+        <Border Stroke="Black"
+                StrokeThickness="3"
+                BackgroundColor="White"
+                Padding="0"
+                WidthRequest="220"
+                HeightRequest="220"
+                HorizontalOptions="Center">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0" />
+            </Border.StrokeShape>
+
+            <Image x:Name="ProfileImage"
+                   Aspect="AspectFill"
+                   HorizontalOptions="Fill"
+                   VerticalOptions="Fill" />
+        </Border>
+
+        <!-- Action Buttons -->
+        <VerticalStackLayout Spacing="14" WidthRequest="260">
+
+            <!-- Update Profile Picture Button -->
+            <Grid>
+                <BoxView Color="#1B1F3B" TranslationX="5" TranslationY="5" />
+                <Button x:Name="BTNUpdatePicture"
+                        Text="UPDATE PROFILE PICTURE"
+                        Style="{StaticResource MainButtonStyle}"
+                        Clicked="BTNUpdatePicture_Clicked" />
+            </Grid>
+
+            <!-- Delete Button -->
+            <Grid>
+                <BoxView Color="#1B1F3B" TranslationX="5" TranslationY="5" />
+                <Button x:Name="BTNDeletePicture"
+                        Text="DELETE"
+                        Style="{StaticResource MainButtonStyle}"
+                        BackgroundColor="#FF9191E7"
+                        Clicked="BTNDeletePicture_Clicked" />
+            </Grid>
+
+        </VerticalStackLayout>
+
+    </VerticalStackLayout>
 
     
     

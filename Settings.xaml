@@ -7,38 +7,162 @@
 
             <ContentPage.Resources>
         <ResourceDictionary>
-            <Style x:Key="TitleStyle" TargetType="Label">
-                <Setter Property="FontSize" Value="22" />
+            <Style x:Key="SectionTitleStyle" TargetType="Label">
                 <Setter Property="FontFamily" Value="PixelText" />
+                <Setter Property="FontSize" Value="20" />
                 <Setter Property="TextColor" Value="#1B1F3B" />
             </Style>
-            <Style x:Key="CityStyle" TargetType="Label">
-                <Setter Property="FontSize" Value="34" />
+
+            <Style x:Key="UnitButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="White" />
                 <Setter Property="TextColor" Value="#1B1F3B" />
                 <Setter Property="FontFamily" Value="PixelTitle" />
-            </Style>
-            <Style x:Key="BigTempStyle" TargetType="Label">
-                <Setter Property="FontFamily" Value="PixelTitle" />
-                <Setter Property="FontSize" Value="40" />
-                <Setter Property="TextColor" Value="#1B1F3B" />
-            </Style>
-            <Style x:Key="MainButtonStyle" TargetType="Button">
-                <Setter Property="BackgroundColor" Value="#FFEFC144" />
-                <Setter Property="TextColor" Value="White" />
-                <Setter Property="FontFamily" Value="PixelText" />
-                <Setter Property="FontSize" Value="22" />
+                <Setter Property="FontSize" Value="24" />
                 <Setter Property="BorderColor" Value="#1B1F3B" />
                 <Setter Property="BorderWidth" Value="3" />
                 <Setter Property="CornerRadius" Value="0" />
-            </Style>
-            <Style x:Key="CardStyle" TargetType="Border">
-                <Setter Property="Stroke" Value="#1B1F3B"/>
-                <Setter Property="StrokeThickness" Value="3"/>
-                <Setter Property="Padding" Value="12"/>
-                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="HeightRequest" Value="70" />
             </Style>
         </ResourceDictionary>
     </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="24"
+                             VerticalOptions="Center">
+
+            <!-- Page Header -->
+            <Label Text="SETTINGS"
+                   FontFamily="PixelTitle"
+                   FontSize="28"
+                   TextColor="#1B1F3B"
+                   HorizontalOptions="Center" />
+
+            <!-- SECTION 1: SELECT CHARACTER -->
+            <VerticalStackLayout Spacing="12">
+                <Label Text="SELECT CHARACTER"
+                       Style="{StaticResource SectionTitleStyle}"
+                       HorizontalOptions="Center" />
+
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="16"
+                      HorizontalOptions="Center">
+
+                    <!-- CAT CHARACTER BUTTON -->
+                    <Grid Grid.Column="0" WidthRequest="145" HeightRequest="175">
+                        <!-- Pixel Drop Shadow -->
+                        <BoxView Color="#1B1F3B" TranslationX="5" TranslationY="5" />
+
+                        <Border x:Name="CatCard"
+                                Stroke="#1B1F3B"
+                                StrokeThickness="4"
+                                BackgroundColor="#FFEFC144"
+                                Padding="8">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="0" />
+                            </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCatSelected" />
+                            </Border.GestureRecognizers>
+
+                            <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                                <Border Stroke="#1B1F3B"
+                                        StrokeThickness="2"
+                                        BackgroundColor="#DCEBFF"
+                                        Padding="0"
+                                        WidthRequest="115"
+                                        HeightRequest="115">
+                                    <Image Source="cat_profile.jpeg"
+                                           Aspect="AspectFill" />
+                                </Border>
+
+                                <Label x:Name="CatLabel"
+                                       Text="CAT ★"
+                                       FontFamily="PixelTitle"
+                                       FontSize="14"
+                                       TextColor="#1B1F3B"
+                                       HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <!-- ROBOT CHARACTER BUTTON -->
+                    <Grid Grid.Column="1" WidthRequest="145" HeightRequest="175">
+                        <!-- Pixel Drop Shadow -->
+                        <BoxView Color="#1B1F3B" TranslationX="5" TranslationY="5" />
+
+                        <Border x:Name="RobotCard"
+                                Stroke="#1B1F3B"
+                                StrokeThickness="3"
+                                BackgroundColor="White"
+                                Padding="8">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="0" />
+                            </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnRobotSelected" />
+                            </Border.GestureRecognizers>
+
+                            <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                                <Border Stroke="#1B1F3B"
+                                        StrokeThickness="2"
+                                        BackgroundColor="#DCEBFF"
+                                        Padding="0"
+                                        WidthRequest="115"
+                                        HeightRequest="115">
+                                    <Image Source="robot_profile.jpeg"
+                                           Aspect="AspectFill" />
+                                </Border>
+
+                                <Label x:Name="RobotLabel"
+                                       Text="ROBOT"
+                                       FontFamily="PixelTitle"
+                                       FontSize="14"
+                                       TextColor="#1B1F3B"
+                                       HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- SECTION 2: TEMPERATURE UNIT -->
+            <VerticalStackLayout Spacing="12">
+                <Label Text="TEMPERATURE UNIT"
+                       Style="{StaticResource SectionTitleStyle}"
+                       HorizontalOptions="Center" />
+
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="16"
+                      WidthRequest="306"
+                      HorizontalOptions="Center">
+
+                    <!-- CELSIUS BUTTON -->
+                    <Grid Grid.Column="0">
+                        <BoxView Color="#1B1F3B" TranslationX="5" TranslationY="5" />
+                        <Button x:Name="BTNCelsius"
+                                Text="°C"
+                                Style="{StaticResource UnitButtonStyle}"
+                                BackgroundColor="#FFEFC144"
+                                Clicked="BTNCelsius_Clicked" />
+                    </Grid>
+
+                    <!-- FAHRENHEIT BUTTON -->
+                    <Grid Grid.Column="1">
+                        <BoxView Color="#1B1F3B" TranslationX="5" TranslationY="5" />
+                        <Button x:Name="BTNFahrenheit"
+                                Text="°F"
+                                Style="{StaticResource UnitButtonStyle}"
+                                BackgroundColor="White"
+                                Clicked="BTNFahrenheit_Clicked" />
+                    </Grid>
+
+                </Grid>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
 
     
     
