@@ -34,4 +34,6 @@ public partial class App : Application
 		string character = Preferences.Get("SelectedCharacter", "cat");
 		return $"{character}_profile.jpeg";
 	}
+
+	
 }

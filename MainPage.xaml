@@ -59,7 +59,7 @@
 </ContentPage.Resources>
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="20" BackgroundColor="#FFC4CFED">
+        <VerticalStackLayout Padding="20" Spacing="20">
             <!-- Top Navigation Bar -->
             <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10">
                 <Button Grid.Column="0"

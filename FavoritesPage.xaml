@@ -2,88 +2,98 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WeatherAppTutorial.FavoritesPage"
-             Title="">
+             Title=""
+             BackgroundColor="#FFC4CFED">
 
              <ContentPage.Resources>
     <ResourceDictionary>
-        <!-- Top bar buttons -->
-        <Style x:Key="TopButtonStyle" TargetType="Button">
-            <Setter Property="BackgroundColor" Value="White" />
-            <Setter Property="TextColor" Value="#1B1F3B" />
-            <Setter Property="FontFamily" Value="PixelText" />
-            <Setter Property="FontSize" Value="18" />
-            <Setter Property="BorderColor" Value="#1B1F3B" />
-            <Setter Property="BorderWidth" Value="3" />
-            <Setter Property="CornerRadius" Value="0" />
-            <Setter Property="HeightRequest" Value="44" />
-        </Style>
-        <!-- labels -->
-        <Style x:Key="TitleStyle" TargetType="Label">
-            <Setter Property="FontSize" Value="22" />
-            <Setter Property="FontFamily" Value="PixelText" />
-            <Setter Property="TextColor" Value="#1B1F3B" />
-        </Style>
-        <!-- city names -->
-        <Style x:Key="CityStyle" TargetType="Label">
-            <Setter Property="FontSize" Value="40" />
-            <Setter Property="TextColor" Value="#1B1F3B" />
-            <Setter Property="FontFamily" Value="PixelTitle" />
-        </Style>
-        <!-- Ceulcius -->
-        <Style x:Key="BigTempStyle" TargetType="Label">
-            <Setter Property="FontFamily" Value="PixelTitle" />
-            <Setter Property="FontSize" Value="44" />
-            <Setter Property="TextColor" Value="#1B1F3B" />
-        </Style>
-        <!-- buttons -->
-        <Style x:Key="MainButtonStyle" TargetType="Button">
-            <Setter Property="BackgroundColor" Value="#FFEFC144" />
-            <Setter Property="TextColor" Value="White" />
-            <Setter Property="FontFamily" Value="PixelText" />
-            <Setter Property="FontSize" Value="22" />
-            <Setter Property="BorderColor" Value="#1B1F3B" />
-            <Setter Property="BorderWidth" Value="3" />
-            <Setter Property="CornerRadius" Value="0" />
-        </Style>
+        <ResourceDictionary>
+            <!-- Main Title Style -->
+            <Style x:Key="CityStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="40" />
+                <Setter Property="TextColor" Value="#1B1F3B" />
+                <Setter Property="FontFamily" Value="PixelTitle" />
+            </Style>
 
-        <!--! Card -->
-        <Style x:Key="CardStyle" TargetType="Border">
-            <Setter Property="Stroke" Value="#1B1F3B"/>
-            <Setter Property="StrokeThickness" Value="3"/>
-            <Setter Property="Padding" Value="12"/>
-            <Setter Property="BackgroundColor" Value="white"/>
-        </Style>
+            <!-- Square Star Button Style -->
+            <Style x:Key="StarButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#FFEFC144" />
+                <Setter Property="TextColor" Value="#1B1F3B" />
+                <Setter Property="FontSize" Value="24" />
+                <Setter Property="BorderColor" Value="#1B1F3B" />
+                <Setter Property="BorderWidth" Value="3" />
+                <Setter Property="CornerRadius" Value="0" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="WidthRequest" Value="46" />
+                <Setter Property="HeightRequest" Value="46" />
+            </Style>
+
+            <!-- Card style -->
+            <Style x:Key="CardStyle" TargetType="Border">
+                <Setter Property="Stroke" Value="#1B1F3B"/>
+                <Setter Property="StrokeThickness" Value="3"/>
+                <Setter Property="Padding" Value="12"/>
+                <Setter Property="BackgroundColor" Value="White"/>
+            </Style>
+        </ResourceDictionary>
     </ResourceDictionary>
 </ContentPage.Resources>
 
 
 <ScrollView>
-    <VerticalStackLayout Padding ="20" BackgroundColor="#FFC4CFED">
         <!-- Top Navigation Bar -->
-            <Grid   ColumnDefinitions="*,Auto">
+        <Grid RowDefinitions="Auto,*"
+                Padding="20"
+                RowSpacing="16"
+                BackgroundColor="#FFC4CFED">
 
-                <!-- Main labels -->
-                 <Label Grid.Column="0"
-                        x:Name="FavoritesLabel"
-                        Text="Favorites"
-                        VerticalOptions="Center"
-                        Style="{StaticResource CityStyle}"/>
+        <!-- Main Label -->
+        <Label Grid.Column="0"
+                x:Name="FavoritesLabel"
+                Text="Favorites"
+                Style="{StaticResource CityStyle}"/>
+                
+                <!-- scroll view with the cities and cards-->
+        <CollectionView Grid.Row="1"
+                        x:Name="CitiesCollection">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <!-- Margin inferior cria o espaço entre um card e o próximo -->
+                    <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
 
-                <Button Grid.Column="1" 
-                        x:Name="BTNaddNewCity" 
-                        Text="Search city" 
-                        Style="{StaticResource 
-                        MainButtonStyle}"
-                        FontSize="30"
-                        VerticalOptions="Center"
-                        Clicked="BTNaddNewCity_Clicked"/>
+                            <!-- Textos da cidade e do país -->
+                            <VerticalStackLayout Grid.Column="0"
+                                                 VerticalOptions="Center"
+                                                 Spacing="2">
+                                <Label Text="{Binding City}"
+                                       FontFamily="PixelText"
+                                       FontSize="22"
+                                       TextColor="#1B1F3B" />
+                                <Label Text="{Binding Country}"
+                                       TextColor="#5C6B9C"
+                                       FontSize="14" />
+                            </VerticalStackLayout>
+
+                            <!-- Botão da estrela no canto direito -->
+                            <Button Grid.Column="1"
+                                    Text="{Binding StarIcon}"
+                                    Style="{StaticResource StarButtonStyle}"
+                                    VerticalOptions="Center"
+                                    Clicked="BTNToggleFavourite_Clicked" />
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
 
 
-            </Grid>
+            </Grid>    
             
 
         
-    </VerticalStackLayout>
+    
 </ScrollView>
 
 </ContentPage>
