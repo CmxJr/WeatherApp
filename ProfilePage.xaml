@@ -45,6 +45,7 @@
 
             <Image x:Name="ProfileImage"
                    Aspect="AspectFill"
+                   Source="cat_profile.jpeg"
                    HorizontalOptions="Fill"
                    VerticalOptions="Fill" />
         </Border>

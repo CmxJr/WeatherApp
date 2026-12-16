@@ -9,8 +9,8 @@ public partial class SettingsPage : ContentPage
     protected override async void OnAppearing()
 	{
         //Highlight previus selected character
-        string character = Preferences.Get("SelectedCharacter", "");
 		base.OnAppearing();
+        string character = Preferences.Get("SelectedCharacter", "");
         if(character == "cat")
         {
             HighlightCharacter("cat");
