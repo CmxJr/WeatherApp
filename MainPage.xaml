@@ -3,7 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              Shell.NavBarIsVisible="True"
              x:Class="WeatherAppTutorial.MainPage"
-             Title="">
+             Title=""
+             BackgroundColor="#FFC4CFED">
 
        <ContentPage.Resources>
     <ResourceDictionary>
@@ -92,7 +93,17 @@
                 <Grid ColumnDefinitions="*,155" ColumnSpacing="14">
 
                     <VerticalStackLayout Spacing="8" VerticalOptions="Center">
-                        <Label x:Name="LBLTemp" Text="--" Style="{StaticResource BigTempStyle}"/>
+                        <Label x:Name="LBLTemp"
+                                Text="--"
+                                Style="{StaticResource BigTempStyle}"
+                                LineBreakMode="NoWrap">
+                                <Label.FontSize>
+                                    <OnPlatform x:TypeArguments="x:Double">
+                                        <On Platform="Android" Value="34" />
+                                        <On Platform="Default" Value="44" />
+                                    </OnPlatform>
+                                </Label.FontSize>
+                            </Label>
                         <Label x:Name="LBLCurrent" Text="Current weather..." Style="{StaticResource BigTempStyle}" FontSize="20"/>
                     </VerticalStackLayout>
 
