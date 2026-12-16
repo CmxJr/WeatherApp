@@ -60,23 +60,23 @@
 <ScrollView>
     <VerticalStackLayout Padding ="20" BackgroundColor="#FFC4CFED">
         <!-- Top Navigation Bar -->
-            <Grid   ColumnDefinitions="*,Auto">
+            <Grid RowDefinitions="Auto,*"
+                    Padding="20"
+                    RowSpacing="16"
+                    BackgroundColor="#FFC4CFED">
 
-                <!-- Main labels -->
+                <!-- Main Label -->
                  <Label Grid.Column="0"
                         x:Name="FavoritesLabel"
                         Text="Favorites"
-                        VerticalOptions="Center"
                         Style="{StaticResource CityStyle}"/>
-
-                <Button Grid.Column="1" 
-                        x:Name="BTNaddNewCity" 
-                        Text="Search city" 
-                        Style="{StaticResource 
-                        MainButtonStyle}"
-                        FontSize="30"
-                        VerticalOptions="Center"
-                        Clicked="BTNaddNewCity_Clicked"/>
+                
+                <!-- scroll view with the cities -->
+                <ScrollView Grid.Row="1">
+                    <VerticalStackLayout
+                        x:Name="CitiesContainer" Spacing="12">
+                    </VerticalStackLayout>
+                </ScrollView>
 
 
             </Grid>
