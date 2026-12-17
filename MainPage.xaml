@@ -83,9 +83,14 @@
             </Grid>
 
                     <!-- City country labels -->
-            <VerticalStackLayout Spacing="6">
-                <Label x:Name="CityLabel" Text="..." Style="{StaticResource CityStyle}"/>
+            <VerticalStackLayout Spacing="2">
+                <Label x:Name="CityLabel" Text="..." Style="{StaticResource CityStyle}" Margin="0,0,0,-8"/>
                 <Label x:Name="LBLLocation" Text="Searching..." TextColor="#4A5280"/>
+                <Label x:Name="LBLLastUpdated"
+                        Text="Last updated: --"
+                        FontFamily="PixelText"
+                        FontSize="16"
+                        TextColor="#4A5280" />
             </VerticalStackLayout>
 
             <!-- Weather Card -->

@@ -107,7 +107,7 @@
                 <Label x:Name="LBLLastUpdated"
                        Text="Last updated: --"
                        FontFamily="PixelText"
-                       FontSize="13"
+                       FontSize="16"
                        TextColor="#4A5280"
                        HorizontalTextAlignment="Center" />
 
