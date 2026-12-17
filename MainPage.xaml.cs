@@ -110,6 +110,11 @@ public partial class MainPage : ContentPage
 		{	// Download fresh weather data from the internet and save it locally
 			json = await App.Http.GetStringAsync(url);
 			File.WriteAllText(fileName, json);   // store the new verstion
+
+			// Save the exact time the weather data was retrieved
+			string updatedAt = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
+			Preferences.Set("WeatherLastUpdated", updatedAt);
+			LBLLastUpdated.Text = $"Last updated: {updatedAt}";
 		}
 		catch (HttpRequestException)
 		{
@@ -117,6 +122,9 @@ public partial class MainPage : ContentPage
 			{
 				json = File.ReadAllText(fileName);   // no connection, uses the last version available
 				LBLForecast.Text = "(offline: showing saved data)";
+				// Show the saved timestamp when displaying cached offline data
+				string updatedAt = Preferences.Get("WeatherLastUpdated", "--");
+				LBLLastUpdated.Text = $"Last updated: {updatedAt} (offline)";
 			}
 			else
 			{
