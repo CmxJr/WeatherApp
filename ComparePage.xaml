@@ -5,31 +5,22 @@
              Title=""
              BackgroundColor="#FFC4CFED">
 
-            <ContentPage.Resources>
+        <ContentPage.Resources>
         <ResourceDictionary>
             <Style x:Key="TitleStyle" TargetType="Label">
-                <Setter Property="FontSize" Value="22" />
+                <Setter Property="FontSize" Value="20" />
                 <Setter Property="FontFamily" Value="PixelText" />
-                <Setter Property="TextColor" Value="#1B1F3B" />
-            </Style>
-            <Style x:Key="CityStyle" TargetType="Label">
-                <Setter Property="FontSize" Value="34" />
-                <Setter Property="TextColor" Value="#1B1F3B" />
-                <Setter Property="FontFamily" Value="PixelTitle" />
-            </Style>
-            <Style x:Key="BigTempStyle" TargetType="Label">
-                <Setter Property="FontFamily" Value="PixelTitle" />
-                <Setter Property="FontSize" Value="40" />
                 <Setter Property="TextColor" Value="#1B1F3B" />
             </Style>
             <Style x:Key="MainButtonStyle" TargetType="Button">
                 <Setter Property="BackgroundColor" Value="#FFEFC144" />
-                <Setter Property="TextColor" Value="White" />
+                <Setter Property="TextColor" Value="#1B1F3B" />
                 <Setter Property="FontFamily" Value="PixelText" />
-                <Setter Property="FontSize" Value="22" />
+                <Setter Property="FontSize" Value="20" />
                 <Setter Property="BorderColor" Value="#1B1F3B" />
                 <Setter Property="BorderWidth" Value="3" />
                 <Setter Property="CornerRadius" Value="0" />
+                <Setter Property="HeightRequest" Value="54" />
             </Style>
             <Style x:Key="CardStyle" TargetType="Border">
                 <Setter Property="Stroke" Value="#1B1F3B"/>
@@ -40,45 +31,174 @@
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <!-- Row 0: Fixed Base City Bar | Row 1: Scrollable Second City Comparison -->
-    <Grid RowDefinitions="Auto,*" BackgroundColor="#FFC4CFED">
+   <!-- Row 0: Fixed Base City | Row 1: ScrollView or Empty State | Row 2: Fixed Update Button -->
+    <Grid RowDefinitions="Auto,*,Auto" BackgroundColor="#FFC4CFED">
 
-    <!-- FIXED TOP BAR: Base City (loaded from MainPage's weather.json) -->
+        <!-- ROW 0: FIXED BASE CITY CARD (Current Location, no 5-day table) -->
         <Border Grid.Row="0"
                 BackgroundColor="#FF9191E7"
                 Stroke="#1B1F3B"
                 StrokeThickness="3"
                 Padding="14,10"
-                Margin="20,12,20,0">
+                Margin="20,12,20,8">
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
                 <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="2">
                     <Label Text="CURRENT LOCATION (BASE)"
                            FontFamily="PixelText"
-                           FontSize="13"
+                           FontSize="12"
                            TextColor="#FFEFC144" />
                     <Label x:Name="BaseCityLabel"
-                           Text="Loading..."
+                           Text="Current Location"
                            FontFamily="PixelTitle"
-                           FontSize="20"
+                           FontSize="22"
                            TextColor="White" />
                     <Label x:Name="BaseConditionLabel"
-                           Text="--"
+                           Text="Loading..."
                            FontFamily="PixelText"
                            FontSize="14"
-                           TextColor="#FFC4CFED" />
+                           TextColor="#1B1F3B" />
                 </VerticalStackLayout>
 
                 <Label x:Name="BaseTempLabel"
                        Grid.Column="1"
                        Text="--°C"
                        FontFamily="PixelTitle"
-                       FontSize="26"
+                       FontSize="28"
                        TextColor="#FFEFC144"
                        LineBreakMode="NoWrap"
                        VerticalOptions="Center" />
             </Grid>
         </Border>
 
+        <!-- ROW 1A: EMPTY STATE (Shown only when no favourite cities exist) -->
+        <VerticalStackLayout x:Name="EmptyStateLayout"
+                             Grid.Row="1"
+                             IsVisible="False"
+                             Padding="30"
+                             Spacing="16"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center">
+            <Label Text="No favourite cities saved yet."
+                   FontFamily="PixelTitle"
+                   FontSize="20"
+                   TextColor="#1B1F3B"
+                   HorizontalTextAlignment="Center" />
+            <Label Text="Add favourites to compare them with your current location."
+                   FontFamily="PixelText"
+                   FontSize="16"
+                   TextColor="#4A5280"
+                   HorizontalTextAlignment="Center" />
+
+            <Grid WidthRequest="240" HorizontalOptions="Center">
+                <BoxView Color="#1B1F3B" TranslationX="4" TranslationY="4" InputTransparent="True" />
+                <Button Text="★ GO TO FAVORITES"
+                        Style="{StaticResource MainButtonStyle}"
+                        Clicked="BTNGoToFavorites_Clicked" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- ROW 1B: SCROLLVIEW WITH FAVORITE CITY CARDS -->
+        <ScrollView x:Name="FavoritesScrollView"
+                    Grid.Row="1"
+                    IsVisible="False">
+            <VerticalStackLayout Padding="20,4,20,16" Spacing="14">
+
+                <!-- Last Updated Timestamp -->
+                <Label x:Name="LBLLastUpdated"
+                       Text="Last updated: --"
+                       FontFamily="PixelText"
+                       FontSize="13"
+                       TextColor="#4A5280"
+                       HorizontalTextAlignment="Center" />
+
+                <!-- List of Favorited City Cards -->
+                <VerticalStackLayout x:Name="FavoritesCardsList" Spacing="16">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource CardStyle}" BackgroundColor="White">
+                                <VerticalStackLayout Spacing="8">
+
+                                    <!-- City Header -->
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <VerticalStackLayout Grid.Column="0">
+                                            <Label Text="{Binding CityName}"
+                                                   FontFamily="PixelTitle"
+                                                   FontSize="20"
+                                                   TextColor="#1B1F3B" />
+                                            <Label Text="{Binding Description}"
+                                                   FontFamily="PixelText"
+                                                   FontSize="13"
+                                                   TextColor="#5C6B9C" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="1"
+                                               Text="{Binding CurrentTemp}"
+                                               FontFamily="PixelTitle"
+                                               FontSize="24"
+                                               TextColor="#1B1F3B"
+                                               LineBreakMode="NoWrap"
+                                               VerticalOptions="Center" />
+                                    </Grid>
+
+                                    <BoxView HeightRequest="2" Color="#1B1F3B" />
+
+                                    <!-- 5-Day Forecast Table Header (Same as MainPage) -->
+                                    <Grid ColumnDefinitions="55,*,55,75" Padding="0,2">
+                                        <Label Grid.Column="0" Text="Day" TextColor="#5C6B9C" FontSize="13" />
+                                        <Label Grid.Column="1" Text="Max / Min" TextColor="#5C6B9C" FontSize="13" HorizontalTextAlignment="Center" />
+                                        <Label Grid.Column="2" Text="Rain" TextColor="#5C6B9C" FontSize="13" HorizontalTextAlignment="End" />
+                                        <Label Grid.Column="3" Text="Wind" TextColor="#5C6B9C" FontSize="13" HorizontalTextAlignment="End" />
+                                    </Grid>
+
+                                    <!-- 5-Day Forecast Rows -->
+                                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding ForecastRows}" Spacing="0">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate>
+                                                <VerticalStackLayout>
+                                                    <Grid ColumnDefinitions="55,*,55,75" Padding="0,6">
+                                                        <Label Grid.Column="0" Text="{Binding DayName}" FontAttributes="Bold" TextColor="#1B1F3B" FontSize="13" />
+                                                        <Label Grid.Column="1" Text="{Binding TempRange}" HorizontalTextAlignment="Center" TextColor="#1B1F3B" FontSize="13" />
+                                                        <Label Grid.Column="2" Text="{Binding RainChance}" HorizontalTextAlignment="End" TextColor="#1B1F3B" FontSize="13" />
+                                                        <Label Grid.Column="3" Text="{Binding WindSpeed}" HorizontalTextAlignment="End" TextColor="#1B1F3B" FontSize="13" />
+                                                    </Grid>
+                                                    <BoxView HeightRequest="1" Color="#DCEBFF" />
+                                                </VerticalStackLayout>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <!-- Required Open-Meteo Attribution -->
+                <Label Text="Weather data by Open-Meteo.com"
+                       FontFamily="PixelText"
+                       FontSize="12"
+                       TextColor="#1B1F3B"
+                       TextDecorations="Underline"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,4,0,0">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnOpenMeteoTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ROW 2: FIXED UPDATE BUTTON (Shown only when favourite cities exist) -->
+        <Grid x:Name="UpdateButtonContainer"
+              Grid.Row="2"
+              IsVisible="False"
+              Margin="20,8,20,16">
+            <BoxView Color="#1B1F3B" TranslationX="4" TranslationY="4" InputTransparent="True" />
+            <Button x:Name="BTNUpdate"
+                    Text="UPDATE FORECASTS"
+                    Style="{StaticResource MainButtonStyle}"
+                    Clicked="BTNUpdate_Clicked" />
+        </Grid>
+
     </Grid>
-    
 </ContentPage>

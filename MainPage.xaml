@@ -192,6 +192,12 @@
                 
             </Grid>
         </Border>
+        <!-- Open-Meteo Attribution -->
+                <Label Text="Weather data by Open-Meteo.com"
+                       FontFamily="PixelText"
+                       FontSize="13"
+                       TextColor="#1B1F3B"
+                       HorizontalTextAlignment="Center" />
 
         </VerticalStackLayout>
     </ScrollView>
