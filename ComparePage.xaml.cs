@@ -120,10 +120,10 @@ public partial class ComparePage : ContentPage
                 var card = new CompareCityCard
                 {
                     CityName = city.City.ToUpper(),
-                    CurrentTemp = data?.current != null ? $"{data.current.temperature_2m:F1}°C" : "--°C",
+                    CurrentTemp = data?.current != null ? App.FormatTemp(data.current.temperature_2m) : "--",
                     Description = data?.current != null
-                        ? $"{MainPage.GetDescription(data.current.weather_code)} • feels like {data.current.apparent_temperature:F1}°C"
-                        : ""
+                    ? $"{MainPage.GetDescription(data.current.weather_code)} • feels like {App.FormatTemp(data.current.apparent_temperature)}"
+                    : ""
                 };
 
                 if (data?.daily?.time != null)
@@ -134,10 +134,9 @@ public partial class ComparePage : ContentPage
                         card.ForecastRows.Add(new ForecastRow
                         {
                             DayName = date.ToString("ddd", CultureInfo.InvariantCulture),
-                            TempRange = $"{data.daily.temperature_2m_max[i]:F0}° / {data.daily.temperature_2m_min[i]:F0}°",
+                            TempRange = $"{App.FormatTemp(data.daily.temperature_2m_max[i], 0)} / {App.FormatTemp(data.daily.temperature_2m_min[i], 0)}",
                             RainChance = $"{data.daily.precipitation_probability_max[i]}%",
-                            WindSpeed = $"{data.daily.wind_speed_10m_max[i]:F0} km/h"
-                        });
+                            WindSpeed = $"{data.daily.wind_speed_10m_max[i]:F0} km/h"                        });
                     }
                 }
 
