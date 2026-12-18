@@ -17,6 +17,7 @@ public partial class MainPage : ContentPage
 		string character = Preferences.Get("SelectedCharacter", "cat");
 		//get saved weather unit
 		//get saved profile picture pathway
+		ProfileIconImage.Source = App.GetProfileImageSource();
     	IMGCharacter.Source = $"{character}_profile.jpeg";
 		await GetLocation();
 	}
@@ -251,7 +252,7 @@ public static string GetCharacterImage(int code)
 		await Shell.Current.GoToAsync(nameof(ComparePage));
 	}
 
-	private async void BTNProfile_Clicked(object? sender, EventArgs e)
+	private async void OnProfileTapped(object? sender, EventArgs e)
 	{
 		await Shell.Current.GoToAsync(nameof(ProfilePage));
 	}
