@@ -137,12 +137,12 @@ public partial class MainPage : ContentPage
 
 		if (data?.current != null)
 			{
-				// Display the main temperature in Celsius
-				LBLTemp.Text = $"{data.current.temperature_2m:F1}°C";
+				// Display the main temperature passing throuh the FormatTempFunction
+				LBLTemp.Text = App.FormatTemp(data.current.temperature_2m);
 
 				// Display weather condition text and "feels like" temperature
 				LBLCurrent.Text = GetDescription(data.current.weather_code)
-					+ $"\nfeels like {data.current.apparent_temperature:F1}°C";
+					+ $"\nfeels like {App.FormatTemp(data.current.apparent_temperature)}";
 
 				// Updates the character image based on current weather code
     			IMGCharacter.Source = GetCharacterImage(data.current.weather_code);
@@ -161,8 +161,8 @@ public partial class MainPage : ContentPage
             rows.Add(new ForecastRow
             {
                 DayName = dayName,
-                TempRange = $"{data.daily.temperature_2m_max[i]:F0}° / {data.daily.temperature_2m_min[i]:F0}°",
-                RainChance = $"{data.daily.precipitation_probability_max[i]}%",
+				TempRange = $"{App.FormatTemp(data.daily.temperature_2m_max[i], 0)} / {App.FormatTemp(data.daily.temperature_2m_min[i], 0)}",
+				RainChance = $"{data.daily.precipitation_probability_max[i]}%",
                 WindSpeed = $"{data.daily.wind_speed_10m_max[i]:F0} km/h"
             });
         }
