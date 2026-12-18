@@ -19,7 +19,7 @@ public partial class App : Application
 	}
 
 	// Returns the custom profile image path if saved; otherwise falls back to the selected character avatar
-	public static string GetProfileImageSource()
+	public static ImageSource GetProfileImageSource()
 	{
 		// Read the saved custom image path from local Preferences
 		string customPath = Preferences.Get("CustomProfilePath", string.Empty);
@@ -27,12 +27,14 @@ public partial class App : Application
 		// If a custom photo was picked and still exists on disk, return its file path
 		if (!string.IsNullOrEmpty(customPath) && File.Exists(customPath))
 		{
-			return customPath;
+			//loads into memory, so the file is never locked
+			byte[] bytes = File.ReadAllBytes(customPath);
+       		return ImageSource.FromStream(() => new MemoryStream(bytes));
 		}
 
 		// Otherwise, read the chosen character ("cat" or "robot") and return its default portrait
 		string character = Preferences.Get("SelectedCharacter", "cat");
-		return $"{character}_profile.jpeg";
+		return character == "robot" ? "robot_profile.jpeg" : "cat_profile.jpeg";
 	}
 
 	public static string FormatTemp(double celsius, int decimals = 1)
