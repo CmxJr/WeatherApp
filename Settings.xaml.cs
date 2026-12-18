@@ -8,8 +8,9 @@ public partial class SettingsPage : ContentPage
 
     protected override async void OnAppearing()
 	{
-        //Highlight previus selected character
+        
 		base.OnAppearing();
+        //Highlight previus selected character
         string character = Preferences.Get("SelectedCharacter", "");
         if(character == "cat")
         {
@@ -19,16 +20,22 @@ public partial class SettingsPage : ContentPage
         {
             HighlightCharacter("robot");
         }
+
+        // Highlight previous selected temperature unit
+        string unit = Preferences.Get("TemperatureUnit", "C");
+        HighlightUnit(isCelsius: unit == "C");
 	}
 
     private async void BTNCelsius_Clicked(object? sender, EventArgs e)
 	{
 		HighlightUnit(isCelsius: true);
+        Preferences.Set("TemperatureUnit", "C");
 	}
 
     private async void BTNFahrenheit_Clicked(object? sender, EventArgs e)
 	{
 		HighlightUnit(isCelsius: false);
+        Preferences.Set("TemperatureUnit", "F");
 	}
 
     // Toggles button background colors between active yellow (#FFEFC144) and inactive white
