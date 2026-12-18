@@ -62,12 +62,25 @@
         <VerticalStackLayout Padding="20" Spacing="20">
             <!-- Top Navigation Bar -->
             <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10">
-                <Button Grid.Column="0"
-                        x:Name="BTNProfile"
-                        Text="👤"
+                <!-- Profile Picture Space -->
+                <Border Grid.Column="0"
                         WidthRequest="46"
-                        Style="{StaticResource TopButtonStyle}"
-                        Clicked="BTNProfile_Clicked"/>
+                        HeightRequest="46"
+                        Stroke="#1B1F3B"
+                        StrokeThickness="3"
+                        BackgroundColor="White"
+                        Padding="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="0" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnProfileTapped" />
+                    </Border.GestureRecognizers>
+
+                    <Image x:Name="ProfileIconImage"
+                        Source="cat_profile.jpeg"
+                        Aspect="AspectFill" />
+                </Border>
 
                 <Button Grid.Column="1"
                         x:Name="BTNLocations"
