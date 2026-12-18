@@ -19,11 +19,11 @@ public partial class ProfilePage : ContentPage
 	{
 		try
         {
-            var result = await FilePicker.Default.PickAsync(new PickOptions
+            var result = await MediaPicker.Default.PickPhotoAsync(new MediaPickerOptions
             {
-                PickerTitle = "Select a profile picture",
-                FileTypes = FilePickerFileType.Images
+                Title = "Select a profile picture"
             });
+            
 
             // Stop if the user cancelled the picker
             if (result == null)
@@ -46,6 +46,7 @@ public partial class ProfilePage : ContentPage
 
             // Save the permanent file path in Preferences and refresh the Image control
             Preferences.Set("CustomProfilePath", localFilePath);
+            
             ProfileImage.Source = App.GetProfileImageSource();
         }
         catch (Exception ex)
