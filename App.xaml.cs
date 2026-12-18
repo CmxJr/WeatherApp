@@ -35,5 +35,18 @@ public partial class App : Application
 		return $"{character}_profile.jpeg";
 	}
 
+	public static string FormatTemp(double celsius, int decimals = 1)
+{
+    string unit = Preferences.Get("TemperatureUnit", "C");
+
+    if (unit == "F")
+    {
+        double fahrenheit = (celsius * 9.0 / 5.0) + 32.0;
+        return $"{fahrenheit.ToString($"F{decimals}")}°F";
+    }
+
+    return $"{celsius.ToString($"F{decimals}")}°C";
+}
+
 	
 }
