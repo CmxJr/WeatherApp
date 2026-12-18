@@ -36,9 +36,13 @@ public partial class ProfilePage : ContentPage
             string localFilePath = Path.Combine(FileSystem.Current.AppDataDirectory, $"custom_avatar{extension}");
 
             // Copy the picked image stream into AppDataDirectory so it persists after app restart
-            using Stream sourceStream = await result.OpenReadAsync();
-            using FileStream localFileStream = File.Create(localFilePath);
-            await sourceStream.CopyToAsync(localFileStream);
+            // Read picked file as bytes and write cleanly with File.WriteAllBytesAsync
+            using (Stream sourceStream = await result.OpenReadAsync())
+            using (MemoryStream ms = new MemoryStream())
+            {
+                await sourceStream.CopyToAsync(ms);
+                await File.WriteAllBytesAsync(localFilePath, ms.ToArray());
+            }
 
             // Save the permanent file path in Preferences and refresh the Image control
             Preferences.Set("CustomProfilePath", localFilePath);
