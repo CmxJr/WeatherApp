@@ -66,7 +66,7 @@ public partial class ComparePage : ContentPage
         string weatherFile = Path.Combine(FileSystem.Current.AppDataDirectory, "weather.json");
         if (!File.Exists(weatherFile))
         {
-            BaseTempLabel.Text = "--°C";
+            BaseTempLabel.Text = "--";
             BaseConditionLabel.Text = "Open Main Page first";
             return;
         }
@@ -76,8 +76,8 @@ public partial class ComparePage : ContentPage
 
         if (data?.current != null)
         {
-            BaseTempLabel.Text = $"{data.current.temperature_2m:F1}°C";
-            BaseConditionLabel.Text = $"{MainPage.GetDescription(data.current.weather_code)} • feels like {data.current.apparent_temperature:F1}°C";
+            BaseTempLabel.Text = App.FormatTemp(data.current.temperature_2m);
+            BaseConditionLabel.Text = $"{MainPage.GetDescription(data.current.weather_code)} • feels like {App.FormatTemp(data.current.apparent_temperature)}";
         }
     }
 
