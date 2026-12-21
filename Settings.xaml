@@ -3,25 +3,38 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WeatherAppTutorial.SettingsPage"
              Title=""
-             BackgroundColor="#FFC4CFED">
+             BackgroundColor="{AppThemeBinding Light=#FFC4CFED, Dark=#14172B}">
 
-            <ContentPage.Resources>
+    <ContentPage.Resources>
         <ResourceDictionary>
             <Style x:Key="SectionTitleStyle" TargetType="Label">
                 <Setter Property="FontFamily" Value="PixelText" />
                 <Setter Property="FontSize" Value="20" />
-                <Setter Property="TextColor" Value="#1B1F3B" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light=#1B1F3B, Dark=#F2F4FF}" />
             </Style>
 
             <Style x:Key="UnitButtonStyle" TargetType="Button">
-                <Setter Property="BackgroundColor" Value="White" />
-                <Setter Property="TextColor" Value="#1B1F3B" />
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=White, Dark=#252A4A}" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light=#1B1F3B, Dark=#F2F4FF}" />
                 <Setter Property="FontFamily" Value="PixelTitle" />
                 <Setter Property="FontSize" Value="24" />
-                <Setter Property="BorderColor" Value="#1B1F3B" />
+                <Setter Property="BorderColor" Value="{AppThemeBinding Light=#1B1F3B, Dark=#8E96C8}" />
                 <Setter Property="BorderWidth" Value="3" />
                 <Setter Property="CornerRadius" Value="0" />
                 <Setter Property="HeightRequest" Value="70" />
+            </Style>
+
+            <!-- Theme Button -->
+            <Style x:Key="ThemeButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=White, Dark=#252A4A}" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light=#1B1F3B, Dark=#F2F4FF}" />
+                <Setter Property="FontFamily" Value="PixelTitle" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="BorderColor" Value="{AppThemeBinding Light=#1B1F3B, Dark=#8E96C8}" />
+                <Setter Property="BorderWidth" Value="3" />
+                <Setter Property="CornerRadius" Value="0" />
+                <Setter Property="HeightRequest" Value="42" />
+                <Setter Property="Padding" Value="0" />
             </Style>
         </ResourceDictionary>
     </ContentPage.Resources>
@@ -35,7 +48,7 @@
             <Label Text="SETTINGS"
                    FontFamily="PixelTitle"
                    FontSize="28"
-                   TextColor="#1B1F3B"
+                   TextColor="{AppThemeBinding Light=#1B1F3B, Dark=#F2F4FF}"
                    HorizontalOptions="Center" />
 
             <!-- SECTION 1: SELECT CHARACTER -->
@@ -50,11 +63,10 @@
 
                     <!-- CAT CHARACTER BUTTON -->
                     <Grid Grid.Column="0" WidthRequest="145" HeightRequest="175">
-                        <!-- Pixel Drop Shadow -->
-                        <BoxView Color="#1B1F3B" TranslationX="5" TranslationY="5" />
+                        <BoxView Color="{AppThemeBinding Light=#1B1F3B, Dark=#0A0C18}" TranslationX="5" TranslationY="5" />
 
                         <Border x:Name="CatCard"
-                                Stroke="#1B1F3B"
+                                Stroke="{AppThemeBinding Light=#1B1F3B, Dark=#8E96C8}"
                                 StrokeThickness="4"
                                 BackgroundColor="#FFEFC144"
                                 Padding="8">
@@ -88,11 +100,10 @@
 
                     <!-- ROBOT CHARACTER BUTTON -->
                     <Grid Grid.Column="1" WidthRequest="145" HeightRequest="175">
-                        <!-- Pixel Drop Shadow -->
-                        <BoxView Color="#1B1F3B" TranslationX="5" TranslationY="5" />
+                        <BoxView Color="{AppThemeBinding Light=#1B1F3B, Dark=#0A0C18}" TranslationX="5" TranslationY="5" />
 
                         <Border x:Name="RobotCard"
-                                Stroke="#1B1F3B"
+                                Stroke="{AppThemeBinding Light=#1B1F3B, Dark=#8E96C8}"
                                 StrokeThickness="3"
                                 BackgroundColor="White"
                                 Padding="8">
@@ -140,7 +151,7 @@
 
                     <!-- CELSIUS BUTTON -->
                     <Grid Grid.Column="0">
-                        <BoxView Color="#1B1F3B" TranslationX="5" TranslationY="5" />
+                        <BoxView Color="{AppThemeBinding Light=#1B1F3B, Dark=#0A0C18}" TranslationX="5" TranslationY="5" />
                         <Button x:Name="BTNCelsius"
                                 Text="°C"
                                 Style="{StaticResource UnitButtonStyle}"
@@ -150,7 +161,7 @@
 
                     <!-- FAHRENHEIT BUTTON -->
                     <Grid Grid.Column="1">
-                        <BoxView Color="#1B1F3B" TranslationX="5" TranslationY="5" />
+                        <BoxView Color="{AppThemeBinding Light=#1B1F3B, Dark=#0A0C18}" TranslationX="5" TranslationY="5" />
                         <Button x:Name="BTNFahrenheit"
                                 Text="°F"
                                 Style="{StaticResource UnitButtonStyle}"
@@ -161,9 +172,45 @@
                 </Grid>
             </VerticalStackLayout>
 
+            <!-- SECTION 3: DARK MODE (AUTO / LIGHT / DARK) -->
+            <VerticalStackLayout Spacing="12">
+                <Label Text="DARK MODE"
+                       Style="{StaticResource SectionTitleStyle}"
+                       HorizontalOptions="Center" />
+
+                <Grid ColumnDefinitions="*,*,*"
+                      ColumnSpacing="12"
+                      WidthRequest="306"
+                      HorizontalOptions="Center">
+
+                    <Grid Grid.Column="0">
+                        <BoxView Color="{AppThemeBinding Light=#1B1F3B, Dark=#0A0C18}" TranslationX="4" TranslationY="4" />
+                        <Button x:Name="BTNThemeAuto"
+                                Text="AUTO"
+                                Style="{StaticResource ThemeButtonStyle}"
+                                Clicked="BTNThemeAuto_Clicked" />
+                    </Grid>
+
+                    <Grid Grid.Column="1">
+                        <BoxView Color="{AppThemeBinding Light=#1B1F3B, Dark=#0A0C18}" TranslationX="4" TranslationY="4" />
+                        <Button x:Name="BTNThemeLight"
+                                Text="LIGHT"
+                                Style="{StaticResource ThemeButtonStyle}"
+                                Clicked="BTNThemeLight_Clicked" />
+                    </Grid>
+
+                    <Grid Grid.Column="2">
+                        <BoxView Color="{AppThemeBinding Light=#1B1F3B, Dark=#0A0C18}" TranslationX="4" TranslationY="4" />
+                        <Button x:Name="BTNThemeDark"
+                                Text="DARK"
+                                Style="{StaticResource ThemeButtonStyle}"
+                                Clicked="BTNThemeDark_Clicked" />
+                    </Grid>
+
+                </Grid>
+            </VerticalStackLayout>
+
         </VerticalStackLayout>
     </ScrollView>
 
-    
-    
 </ContentPage>
