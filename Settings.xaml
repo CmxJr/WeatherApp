@@ -29,7 +29,7 @@
                 <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=White, Dark=#252A4A}" />
                 <Setter Property="TextColor" Value="{AppThemeBinding Light=#1B1F3B, Dark=#F2F4FF}" />
                 <Setter Property="FontFamily" Value="PixelTitle" />
-                <Setter Property="FontSize" Value="13" />
+                <Setter Property="FontSize" Value="12" />
                 <Setter Property="BorderColor" Value="{AppThemeBinding Light=#1B1F3B, Dark=#8E96C8}" />
                 <Setter Property="BorderWidth" Value="3" />
                 <Setter Property="CornerRadius" Value="0" />

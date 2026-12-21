@@ -8,8 +8,8 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+                
             </ResourceDictionary.MergedDictionaries>
-
             <!-- Theme (LIGHT / DARK)                   -->
             <Color x:Key="PageBgLight">#FFC4CFED</Color>
             <Color x:Key="PageBgDark">#14172B</Color>
