@@ -35,7 +35,7 @@ public partial class ActivityPlannerPage : ContentPage
 
     private async void EditActivity_Clicked(object? sender, EventArgs e)
 {
-    if (sender is Button btn && btn.CommandParameter is PlannedActivity selectedActivity)
+    if (sender is Button btn && btn.BindingContext is PlannedActivity selectedActivity)
     {
         var navParams = new Dictionary<string, object>
         {
@@ -154,7 +154,7 @@ public partial class ActivityPlannerPage : ContentPage
 
     private async void DeleteActivity_Clicked(object? sender, EventArgs e)
     {
-        if (sender is Button btn && btn.CommandParameter is PlannedActivity selectedActivity)
+        if (sender is Button btn && btn.BindingContext is PlannedActivity selectedActivity)
         {
             bool confirm = await DisplayAlertAsync(
                 "Delete Activity",
