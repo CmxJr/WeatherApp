@@ -2,17 +2,16 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WeatherAppTutorial.ProfilePage"
-             Title=""
-             BackgroundColor="#FFC4CFED">
+             Title="">
 
-            <ContentPage.Resources>
+    <ContentPage.Resources>
         <ResourceDictionary>
             <Style x:Key="MainButtonStyle" TargetType="Button">
-                <Setter Property="BackgroundColor" Value="#FFEFC144" />
-                <Setter Property="TextColor" Value="#1B1F3B" />
+                <Setter Property="BackgroundColor" Value="{StaticResource ActiveAccent}" />
+                <Setter Property="TextColor" Value="{StaticResource PrimaryTextLight}" />
                 <Setter Property="FontFamily" Value="PixelText" />
                 <Setter Property="FontSize" Value="20" />
-                <Setter Property="BorderColor" Value="#1B1F3B" />
+                <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}" />
                 <Setter Property="BorderWidth" Value="3" />
                 <Setter Property="CornerRadius" Value="0" />
             </Style>
@@ -28,13 +27,13 @@
         <Label Text="Profile Picture"
                FontFamily="PixelTitle"
                FontSize="26"
-               TextColor="#1B1F3B"
+               TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"
                HorizontalOptions="Center" />
 
-        <!-- Square Profile Picture Frame with Black Border -->
-        <Border Stroke="Black"
+        <!-- Square profile picture frame -->
+        <Border Stroke="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}"
                 StrokeThickness="3"
-                BackgroundColor="White"
+                BackgroundColor="{AppThemeBinding Light={StaticResource CardBgLight}, Dark={StaticResource CardBgDark}}"
                 Padding="0"
                 WidthRequest="220"
                 HeightRequest="220"
@@ -50,25 +49,30 @@
                    VerticalOptions="Fill" />
         </Border>
 
-        <!-- Action Buttons -->
+        <!-- Action buttons -->
         <VerticalStackLayout Spacing="14" WidthRequest="260">
 
-            <!-- Update Profile Picture Button -->
+            <!-- Update profile picture button -->
             <Grid>
-                <BoxView Color="#1B1F3B" TranslationX="5" TranslationY="5" />
+                <BoxView Color="{AppThemeBinding Light={StaticResource ShadowColorLight}, Dark={StaticResource ShadowColorDark}}"
+                         TranslationX="5"
+                         TranslationY="5" />
                 <Button x:Name="BTNUpdatePicture"
                         Text="UPDATE PROFILE PICTURE"
                         Style="{StaticResource MainButtonStyle}"
                         Clicked="BTNUpdatePicture_Clicked" />
             </Grid>
 
-            <!-- Delete Button -->
+            <!-- Delete button -->
             <Grid>
-                <BoxView Color="#1B1F3B" TranslationX="5" TranslationY="5" />
+                <BoxView Color="{AppThemeBinding Light={StaticResource ShadowColorLight}, Dark={StaticResource ShadowColorDark}}"
+                         TranslationX="5"
+                         TranslationY="5" />
                 <Button x:Name="BTNDeletePicture"
                         Text="DELETE"
                         Style="{StaticResource MainButtonStyle}"
-                        BackgroundColor="#FF9191E7"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource AccentPurpleLight}, Dark={StaticResource AccentPurpleDark}}"
+                        TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"
                         Clicked="BTNDeletePicture_Clicked" />
             </Grid>
 
@@ -76,6 +80,4 @@
 
     </VerticalStackLayout>
 
-    
-    
 </ContentPage>
