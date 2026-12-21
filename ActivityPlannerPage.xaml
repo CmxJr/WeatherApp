@@ -84,6 +84,25 @@
 
 
             </Grid>
+
+                    <!-- Empty state  -->
+                    <Label x:Name="EmptyStateLabel"
+                        Text="No activities planned yet. Tap + to create one!"
+                        FontFamily="PixelText"
+                        FontSize="18"
+                        TextColor="#1B1F3B"
+                        HorizontalOptions="Center"
+                        HorizontalTextAlignment="Center"
+                        Margin="20,40,20,0"
+                        IsVisible="False" />
+
+                    <!-- ScrollView with activities cards-->
+                    <ScrollView>
+                        <VerticalStackLayout x:Name="ActivitiesContainer"
+                                            Padding="20,10,20,24"
+                                            Spacing="16"
+                                            MaximumWidthRequest="600" />
+                    </ScrollView>
             
 
         
