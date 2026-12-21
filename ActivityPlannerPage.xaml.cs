@@ -1,6 +1,12 @@
+using System.Globalization;
+using System.Net.Http;
+using System.Text.Json;
 namespace WeatherAppTutorial;
 public partial class ActivityPlannerPage : ContentPage
 {
+    private static readonly HttpClient _httpClient = new();
+    //avoid calling API repetitively
+    private readonly Dictionary<string, (string Message,string Bgcolor)> _forecastCache = new();
     public ActivityPlannerPage()
     {
         InitializeComponent();
@@ -42,12 +48,12 @@ public partial class ActivityPlannerPage : ContentPage
 
             foreach (PlannedActivity activity in activities)
             {
-                View card = BuildActivityCard(activity);
+                View card = await BuildActivityCardAsync(activity);
                 ActivitiesContainer.Children.Add(card);
             }
         }
 
-    private View BuildActivityCard(PlannedActivity activity)
+    private async Task<View> BuildActivityCardAsync(PlannedActivity activity)
     {
         // Container with shadow
         Grid wrapper = new Grid();
@@ -142,7 +148,7 @@ public partial class ActivityPlannerPage : ContentPage
         }
 
         // --- Linha 4: Alerta / Status do Clima ---
-        content.Children.Add(BuildWeatherAlertBadge(activity));
+        content.Children.Add(await BuildWeatherAlertBadgeAsync(activity));
 
         // --- Linha 5: Botões EDIT e DELETE ---
         HorizontalStackLayout actionsRow = new HorizontalStackLayout
@@ -192,10 +198,10 @@ public partial class ActivityPlannerPage : ContentPage
         return wrapper;
     }
 
-    private Border BuildWeatherAlertBadge(PlannedActivity activity)
+    private async Task<Border>  BuildWeatherAlertBadgeAsync(PlannedActivity activity)
     {
         // TODO: Conecte aqui aos dados em cache da Open-Meteo (precipitação/vento) para activity.LocationName e activity.Date
-        var (message, bgColor) = GetWeatherSummary(activity);
+        var (message, bgColor) = await GetWeatherSummaryAsync(activity);
 
         return new Border
         {
@@ -213,9 +219,9 @@ public partial class ActivityPlannerPage : ContentPage
         };
     }
 
-    private (string Message, string BgColor) GetWeatherSummary(PlannedActivity activity)
+    private async Task<(string Message, string BgColor)> GetWeatherSummaryAsync(PlannedActivity activity)
     {
-        // Exemplo simples enquanto você pluga os dados reais da Open-Meteo:
+        
         int daysAhead = (activity.Date.Date - DateTime.Today).Days;
 
         if (daysAhead < 0)
@@ -223,17 +229,60 @@ public partial class ActivityPlannerPage : ContentPage
             return ("Past date • Forecast unavailable", "#E2E6F3");
         }
 
-        if (daysAhead > 7)
+        if (daysAhead > 15)
         {
-            return ("More than 7 days away • Check forecast closer to the date", "#FFF3CD");
+            return ("More than 15 days away • Forecast unavailable", "#FFF3CD");
         }
 
-        // Aqui você compara com a previsão diária salva no cache:
-        // Se chance de chuva >= 60%  -> ("⚠️ High chance of rain • Consider a backup plan", "#FFD6D6")
-        // Se vento >= 35 km/h        -> ("💨 Strong winds expected", "#FFE8CC")
-        // Caso contrário             -> ("☀️ Good conditions expected", "#D4EDDA")
-        return ("Forecast ready • Connect Open-Meteo cache here", "#D4EDDA");
+        string dateStr = activity.Date.ToString("yyyy-MM-dd");
+        string latStr = activity.Latitude.ToString(CultureInfo.InvariantCulture);
+        string lonStr = activity.Longitude.ToString(CultureInfo.InvariantCulture);
+        string cacheKey = $"{latStr},{lonStr}_{dateStr}";
+
+        if (_forecastCache.TryGetValue(cacheKey, out var cached))
+            return cached;
+
+        try
+        {
+            string url =
+            $"https://api.open-meteo.com/v1/forecast?latitude={latStr}&longitude={lonStr}" +
+            "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max" +
+            "&timezone=auto&forecast_days=16";
+
+            string json = await _httpClient.GetStringAsync(url);
+            using JsonDocument doc = JsonDocument.Parse(json);
+            JsonElement daily = doc.RootElement.GetProperty("daily");
+
+            var times = daily.GetProperty("time").EnumerateArray().Select(t => t.GetString()).ToList();
+            int idx = times.IndexOf(dateStr);
+
+        if (idx < 0)
+            return ("Forecast not found for this date", "#E2E6F3");
+
+        double maxTemp = daily.GetProperty("temperature_2m_max")[idx].GetDouble();
+        double minTemp = daily.GetProperty("temperature_2m_min")[idx].GetDouble();
+        int rainChance = daily.GetProperty("precipitation_probability_max")[idx].GetInt32();
+        double windMax = daily.GetProperty("wind_speed_10m_max")[idx].GetDouble();
+
+        string summary = $"Max {maxTemp:0}°C / Min {minTemp:0}°C • Rain {rainChance}% • Wind {windMax:0} km/h";
+
+        (string Message, string BgColor) result;
+        if (rainChance >= 60)
+            result = ($"⚠️ {summary} — High rain risk", "#FFD6D6");
+        else if (windMax >= 35)
+            result = ($"💨 {summary} — Strong wind", "#FFE8CC");
+        else
+            result = ($"☀️ {summary}", "#D4EDDA");
+
+        _forecastCache[cacheKey] = result;
+        return result;
     }
+    catch
+    {
+        return ("Could not load forecast (check internet)", "#E2E6F3");
+    }
+        }
+    
 
     private async Task SaveUpdatedActivityAsync(PlannedActivity updated)
     {
