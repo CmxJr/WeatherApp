@@ -127,13 +127,12 @@
                                                   CheckedChanged="CompleteCheck_CheckedChanged" />
 
                                         <Label Grid.Column="1"
-                                               Text="{Binding Title}"
-                                               FontFamily="PixelTitle"
-                                               FontSize="18"
-                                               TextColor="{StaticResource PrimaryTextLight}"
-                                               TextDecorations="{Binding TitleDecorations}"
-                                               Opacity="{Binding TitleOpacity}"
-                                               VerticalOptions="Center" />
+                                                Text="{Binding Title}"
+                                                FontFamily="PixelTitle"
+                                                FontSize="18"
+                                                TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"
+                                                TextDecorations="{Binding TitleDecorations}"
+                                                VerticalOptions="Center" />
                                     </Grid>
 
                                     <!-- Date and location -->
