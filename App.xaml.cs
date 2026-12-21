@@ -10,8 +10,7 @@ public partial class App : Application
 	{
 		InitializeComponent();
 		Http.DefaultRequestHeaders.UserAgent.ParseAdd("WeatherApp/1.0 (student project)");
-		//Activities
-		Routing.RegisterRoute(nameof(ActivityEditPage), typeof(ActivityEditPage));
+		
 
 	}
 
