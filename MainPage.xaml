@@ -43,7 +43,7 @@
             <!-- buttons -->
             <Style x:Key="MainButtonStyle" TargetType="Button">
                 <Setter Property="BackgroundColor" Value="{StaticResource ActiveAccent}" />
-                <Setter Property="TextColor" Value="White" />
+                <Setter Property="TextColor" Value="{StaticResource PrimaryTextLight}" />
                 <Setter Property="FontFamily" Value="PixelText" />
                 <Setter Property="FontSize" Value="22" />
                 <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}" />
@@ -120,14 +120,8 @@
                         <Label x:Name="LBLTemp"
                                Text="--"
                                Style="{StaticResource BigTempStyle}"
-                               LineBreakMode="NoWrap">
-                            <Label.FontSize>
-                                <OnPlatform x:TypeArguments="x:Double">
-                                    <On Platform="Android" Value="34" />
-                                    <On Platform="Default" Value="34" />
-                                </OnPlatform>
-                            </Label.FontSize>
-                        </Label>
+                               FontSize="34"
+                               LineBreakMode="NoWrap" />
                         <Label x:Name="LBLCurrent" Text="Current weather..." Style="{StaticResource BigTempStyle}" FontSize="20"/>
                     </VerticalStackLayout>
 
@@ -189,10 +183,16 @@
                 </VerticalStackLayout>
             </Border>
 
-            <Button x:Name="BTNUpdateLocation"
-                    Text="UPDATE LOCATION"
-                    Style="{StaticResource MainButtonStyle}"
-                    Clicked="BTNUpdateLocation_Clicked"/>
+            <!-- Update Location Button with Shadow -->
+            <Grid>
+                <BoxView Color="{AppThemeBinding Light={StaticResource ShadowColorLight}, Dark={StaticResource ShadowColorDark}}"
+                         TranslationX="5"
+                         TranslationY="5" />
+                <Button x:Name="BTNUpdateLocation"
+                        Text="UPDATE LOCATION"
+                        Style="{StaticResource MainButtonStyle}"
+                        Clicked="BTNUpdateLocation_Clicked"/>
+            </Grid>
 
             <Border Style="{StaticResource CardStyle}"
                     BackgroundColor="{AppThemeBinding Light={StaticResource AccentPurpleLight}, Dark={StaticResource AccentPurpleDark}}">
