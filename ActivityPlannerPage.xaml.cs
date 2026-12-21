@@ -1,12 +1,12 @@
 using System.Globalization;
-using System.Net.Http;
+using System.Net.Http; //HttpClient
 using System.Text.Json;
 namespace WeatherAppTutorial;
 public partial class ActivityPlannerPage : ContentPage
 {
-    private static readonly HttpClient _httpClient = new();
-    //avoid calling API repetitively
-    private readonly Dictionary<string, (string Message,string Bgcolor)> _forecastCache = new();
+   // Cache compartilhado (static): guarda o JSON diário de cada cidade (lat,lon) e quando foi baixado
+    private static readonly Dictionary<string, (string Json, DateTime SavedAt)> _cityForecastCache = new();
+    private static readonly TimeSpan CacheDuration = TimeSpan.FromMinutes(30);
     public ActivityPlannerPage()
     {
         InitializeComponent();
@@ -35,6 +35,7 @@ public partial class ActivityPlannerPage : ContentPage
         await Shell.Current.GoToAsync(nameof(ActivityEditPage), navParams);
     }
 }
+    //task = async void
     private async Task RefreshActivitiesAsync()
         {
             ActivitiesContainer.Children.Clear();
@@ -53,6 +54,7 @@ public partial class ActivityPlannerPage : ContentPage
             }
         }
 
+    //Task return View
     private async Task<View> BuildActivityCardAsync(PlannedActivity activity)
     {
         // Container with shadow
@@ -221,7 +223,7 @@ public partial class ActivityPlannerPage : ContentPage
 
     private async Task<(string Message, string BgColor)> GetWeatherSummaryAsync(PlannedActivity activity)
     {
-        
+        //today - activity date (remaining)
         int daysAhead = (activity.Date.Date - DateTime.Today).Days;
 
         if (daysAhead < 0)
@@ -233,49 +235,58 @@ public partial class ActivityPlannerPage : ContentPage
         {
             return ("More than 15 days away • Forecast unavailable", "#FFF3CD");
         }
-
+        //data API format
         string dateStr = activity.Date.ToString("yyyy-MM-dd");
+        //convert to text (. instead ,)
         string latStr = activity.Latitude.ToString(CultureInfo.InvariantCulture);
         string lonStr = activity.Longitude.ToString(CultureInfo.InvariantCulture);
-        string cacheKey = $"{latStr},{lonStr}_{dateStr}";
-
-        if (_forecastCache.TryGetValue(cacheKey, out var cached))
-            return cached;
+        //cache key (so i can reuse the cache for differents activitys/same location)
+        string cityKey = $"{latStr},{lonStr}";
 
         try
         {
-            string url =
-            $"https://api.open-meteo.com/v1/forecast?latitude={latStr}&longitude={lonStr}" +
-            "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max" +
-            "&timezone=auto&forecast_days=16";
-
-            string json = await _httpClient.GetStringAsync(url);
-            using JsonDocument doc = JsonDocument.Parse(json);
-            JsonElement daily = doc.RootElement.GetProperty("daily");
-
-            var times = daily.GetProperty("time").EnumerateArray().Select(t => t.GetString()).ToList();
-            int idx = times.IndexOf(dateStr);
-
+            string json;
+            //Only calls API if this city isnt on the cache or expired and check 30min duration
+            if (_cityForecastCache.TryGetValue(cityKey, out var cached) &&
+                (DateTime.Now - cached.SavedAt) < CacheDuration)
+            {
+                //if true reuse cache
+                json = cached.Json;
+            }
+            else
+            {
+                //call API
+                string url =
+                $"https://api.open-meteo.com/v1/forecast?latitude={latStr}&longitude={lonStr}" +
+                "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max" +
+                "&timezone=auto&forecast_days=16";
+            //global HttpClient
+            json = await App.Http.GetStringAsync(url);
+            //salve on the dictionary
+            _cityForecastCache[cityKey] = (json, DateTime.Now);
+            }
+        //Text JSON - "using" for cleaning later
+        using JsonDocument doc = JsonDocument.Parse(json);
+        JsonElement daily = doc.RootElement.GetProperty("daily");
+        var times = daily.GetProperty("time").EnumerateArray().Select(t => t.GetString()).ToList();
+        
+        //Search position of time inside Activity
+        int idx = times.IndexOf(dateStr);
         if (idx < 0)
             return ("Forecast not found for this date", "#E2E6F3");
-
+        //Using idx, read MaxTemp,MinTemp, RainChance and Wind
         double maxTemp = daily.GetProperty("temperature_2m_max")[idx].GetDouble();
         double minTemp = daily.GetProperty("temperature_2m_min")[idx].GetDouble();
         int rainChance = daily.GetProperty("precipitation_probability_max")[idx].GetInt32();
         double windMax = daily.GetProperty("wind_speed_10m_max")[idx].GetDouble();
+        //message Using FormatTemp Function
+        string summary = $"Max {App.FormatTemp(maxTemp)} / Min {App.FormatTemp(minTemp)} • Rain {rainChance}% • Wind {windMax:0} km/h";
+            if (rainChance >= 60)
+                return ($"⚠️ {summary} — High rain risk", "#FFD6D6");
+            if (windMax >= 35)
+                return ($"💨 {summary} — Strong wind", "#FFE8CC");
 
-        string summary = $"Max {maxTemp:0}°C / Min {minTemp:0}°C • Rain {rainChance}% • Wind {windMax:0} km/h";
-
-        (string Message, string BgColor) result;
-        if (rainChance >= 60)
-            result = ($"⚠️ {summary} — High rain risk", "#FFD6D6");
-        else if (windMax >= 35)
-            result = ($"💨 {summary} — Strong wind", "#FFE8CC");
-        else
-            result = ($"☀️ {summary}", "#D4EDDA");
-
-        _forecastCache[cacheKey] = result;
-        return result;
+            return ($"☀️ {summary}", "#D4EDDA");
     }
     catch
     {
