@@ -2,200 +2,196 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WeatherAppTutorial.ActivityPlannerPage"
-             Title=""
-             BackgroundColor="#FFC4CFED">
+             Title="">
 
-             <ContentPage.Resources>
-    <ResourceDictionary>
-        <!-- Top bar buttons -->
-        <Style x:Key="TopButtonStyle" TargetType="Button">
-            <Setter Property="BackgroundColor" Value="White" />
-            <Setter Property="TextColor" Value="#1B1F3B" />
-            <Setter Property="FontFamily" Value="PixelText" />
-            <Setter Property="FontSize" Value="18" />
-            <Setter Property="BorderColor" Value="#1B1F3B" />
-            <Setter Property="BorderWidth" Value="3" />
-            <Setter Property="CornerRadius" Value="0" />
-            <Setter Property="HeightRequest" Value="44" />
-        </Style>
-        <!-- labels -->
-        <Style x:Key="TitleStyle" TargetType="Label">
-            <Setter Property="FontSize" Value="22" />
-            <Setter Property="FontFamily" Value="PixelText" />
-            <Setter Property="TextColor" Value="#1B1F3B" />
-        </Style>
-        <!-- city names -->
-        <Style x:Key="CityStyle" TargetType="Label">
-            <Setter Property="FontSize" Value="40" />
-            <Setter Property="TextColor" Value="#1B1F3B" />
-            <Setter Property="FontFamily" Value="PixelTitle" />
-        </Style>
-        <!-- Ceulcius -->
-        <Style x:Key="BigTempStyle" TargetType="Label">
-            <Setter Property="FontFamily" Value="PixelTitle" />
-            <Setter Property="FontSize" Value="44" />
-            <Setter Property="TextColor" Value="#1B1F3B" />
-        </Style>
-        <!-- buttons -->
-        <Style x:Key="MainButtonStyle" TargetType="Button">
-            <Setter Property="BackgroundColor" Value="#FFEFC144" />
-            <Setter Property="TextColor" Value="White" />
-            <Setter Property="FontFamily" Value="PixelText" />
-            <Setter Property="FontSize" Value="22" />
-            <Setter Property="BorderColor" Value="#1B1F3B" />
-            <Setter Property="BorderWidth" Value="3" />
-            <Setter Property="CornerRadius" Value="0" />
-        </Style>
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- Top bar buttons -->
+            <Style x:Key="TopButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource CardBgLight}, Dark={StaticResource CardBgDark}}" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
+                <Setter Property="FontFamily" Value="PixelText" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}" />
+                <Setter Property="BorderWidth" Value="3" />
+                <Setter Property="CornerRadius" Value="0" />
+                <Setter Property="HeightRequest" Value="44" />
+            </Style>
 
-        <!--! Card -->
-        <Style x:Key="CardStyle" TargetType="Border">
-            <Setter Property="Stroke" Value="#1B1F3B"/>
-            <Setter Property="StrokeThickness" Value="3"/>
-            <Setter Property="Padding" Value="12"/>
-            <Setter Property="BackgroundColor" Value="white"/>
-        </Style>
-    </ResourceDictionary>
-</ContentPage.Resources>
+            <!-- Section labels -->
+            <Style x:Key="TitleStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="FontFamily" Value="PixelText" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
+            </Style>
 
+            <!-- Page title -->
+            <Style x:Key="CityStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="40" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
+                <Setter Property="FontFamily" Value="PixelTitle" />
+            </Style>
 
-<ScrollView>
-    <VerticalStackLayout Padding ="20" BackgroundColor="#FFC4CFED">
-        <!-- Top Navigation Bar -->
-            <Grid   ColumnDefinitions="*,Auto">
+            <!-- Big temperature label -->
+            <Style x:Key="BigTempStyle" TargetType="Label">
+                <Setter Property="FontFamily" Value="PixelTitle" />
+                <Setter Property="FontSize" Value="44" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
+            </Style>
 
-                <!-- Main labels -->
-                 <Label Grid.Column="0"
-                        x:Name="activityLabel"
-                        Text="Activity Planner"
-                        VerticalOptions="Center"
-                        Style="{StaticResource CityStyle}"/>
+            <!-- Primary accent button -->
+            <Style x:Key="MainButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource ActiveAccent}" />
+                <Setter Property="TextColor" Value="{StaticResource PrimaryTextLight}" />
+                <Setter Property="FontFamily" Value="PixelText" />
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}" />
+                <Setter Property="BorderWidth" Value="3" />
+                <Setter Property="CornerRadius" Value="0" />
+            </Style>
 
-                <Button Grid.Column="1" 
-                        x:Name="BTNNewActivity" 
-                        Text="+" 
-                        Style="{StaticResource 
-                        MainButtonStyle}"
+            <!-- Card border -->
+            <Style x:Key="CardStyle" TargetType="Border">
+                <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}" />
+                <Setter Property="StrokeThickness" Value="3" />
+                <Setter Property="Padding" Value="12" />
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource CardBgLight}, Dark={StaticResource CardBgDark}}" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20">
+            <!-- Top header -->
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Grid.Column="0"
+                       x:Name="activityLabel"
+                       Text="Activity Planner"
+                       VerticalOptions="Center"
+                       Style="{StaticResource CityStyle}" />
+
+                <Button Grid.Column="1"
+                        x:Name="BTNNewActivity"
+                        Text="+"
+                        Style="{StaticResource MainButtonStyle}"
                         FontSize="30"
                         Padding="0"
                         WidthRequest="48"
                         HeightRequest="48"
                         VerticalOptions="Center"
-                        Clicked="BTNNewActivity_Clicked"/>
-
-
+                        Clicked="BTNNewActivity_Clicked" />
             </Grid>
 
-                    <CollectionView x:Name="ActivitiesCollection"
-                Margin="20,10,20,24">
+            <CollectionView x:Name="ActivitiesCollection"
+                            Margin="20,10,20,24">
 
-    <!-- Aparece automaticamente quando a lista está vazia -->
-    <CollectionView.EmptyView>
-        <Label Text="No activities planned yet. Tap + to create one!"
-               FontFamily="PixelText"
-               FontSize="18"
-               TextColor="#1B1F3B"
-               HorizontalOptions="Center"
-               HorizontalTextAlignment="Center"
-               Margin="20,40,20,0" />
-    </CollectionView.EmptyView>
+                <!-- Empty state -->
+                <CollectionView.EmptyView>
+                    <Label Text="No activities planned yet. Tap + to create one!"
+                           FontFamily="PixelText"
+                           FontSize="18"
+                           TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"
+                           Margin="20,40,20,0" />
+                </CollectionView.EmptyView>
 
-    <!-- Espaçamento entre os cards -->
-    <CollectionView.ItemsLayout>
-        <LinearItemsLayout Orientation="Vertical" ItemSpacing="16" />
-    </CollectionView.ItemsLayout>
+                <!-- Card spacing -->
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="16" />
+                </CollectionView.ItemsLayout>
 
-    <!-- Molde de UM card (repete automaticamente para cada item) -->
-    <CollectionView.ItemTemplate>
-        <DataTemplate>
-            <Grid MaximumWidthRequest="600" Padding="0,0,5,5">
-                <!-- Sombra retrô -->
-                <BoxView Color="#1B1F3B" TranslationX="5" TranslationY="5" />
+                <!-- Activity card template -->
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid MaximumWidthRequest="600" Padding="0,0,5,5">
+                            <!-- Retro shadow -->
+                            <BoxView Color="{AppThemeBinding Light={StaticResource ShadowColorLight}, Dark={StaticResource ShadowColorDark}}"
+                                     TranslationX="5"
+                                     TranslationY="5" />
 
-                <!-- Corpo do card -->
-                <Border Stroke="#1B1F3B"
-                        StrokeThickness="3"
-                        BackgroundColor="{Binding CardBgColor}"
-                        Padding="14">
+                            <!-- Card body -->
+                            <Border Stroke="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}"
+                                    StrokeThickness="3"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource AccentPurpleLight}, Dark={StaticResource AccentPurpleDark}}"
+                                    Padding="14">
 
-                    <VerticalStackLayout Spacing="8">
+                                <VerticalStackLayout Spacing="8">
 
-                        <!-- Linha 1: CheckBox + Título -->
-                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                            <CheckBox Grid.Column="0"
-                                      IsChecked="{Binding IsCompleted}"
-                                      Color="#1B1F3B"
-                                      VerticalOptions="Center"
-                                      CheckedChanged="CompleteCheck_CheckedChanged" />
+                                    <!-- CheckBox + title -->
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                        <CheckBox Grid.Column="0"
+                                                  IsChecked="{Binding IsCompleted}"
+                                                  Color="{StaticResource PrimaryTextLight}"
+                                                  VerticalOptions="Center"
+                                                  CheckedChanged="CompleteCheck_CheckedChanged" />
 
-                            <Label Grid.Column="1"
-                                   Text="{Binding Title}"
-                                   FontFamily="PixelTitle"
-                                   FontSize="18"
-                                   TextColor="#1B1F3B"
-                                   TextDecorations="{Binding TitleDecorations}"
-                                   Opacity="{Binding TitleOpacity}"
-                                   VerticalOptions="Center" />
-                        </Grid>
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Title}"
+                                               FontFamily="PixelTitle"
+                                               FontSize="18"
+                                               TextColor="{StaticResource PrimaryTextLight}"
+                                               TextDecorations="{Binding TitleDecorations}"
+                                               Opacity="{Binding TitleOpacity}"
+                                               VerticalOptions="Center" />
+                                    </Grid>
 
-                            <!-- Linha 2: Data e Cidade -->
-                            <Label Text="{Binding DateAndLocation}"
-                                FontFamily="PixelText"
-                                FontSize="16"
-                                TextColor="#1B1F3B" />
+                                    <!-- Date and location -->
+                                    <Label Text="{Binding DateAndLocation}"
+                                           FontFamily="PixelText"
+                                           FontSize="16"
+                                           TextColor="{StaticResource PrimaryTextLight}" />
 
-                            <!-- Linha 3: Notas (só aparece se houver texto) -->
-                            <Label Text="{Binding Notes}"
-                                IsVisible="{Binding HasNotes}"
-                                FontFamily="PixelText"
-                                FontSize="15"
-                                TextColor="#4A5070" />
+                                    <!-- Optional notes -->
+                                    <Label Text="{Binding Notes}"
+                                           IsVisible="{Binding HasNotes}"
+                                           FontFamily="PixelText"
+                                           FontSize="15"
+                                           TextColor="{StaticResource SecondaryTextLight}" />
 
-                            <!-- Linha 4: Badge de previsão / alerta -->
-                            <Border Stroke="#1B1F3B"
-                                    StrokeThickness="2"
-                                    BackgroundColor="{Binding WeatherBgColor}"
-                                    Padding="10,6">
-                                <Label Text="{Binding WeatherSummary}"
-                                    FontFamily="PixelText"
-                                    FontSize="14"
-                                    TextColor="#1B1F3B" />
+                                    <!-- Weather summary badge -->
+                                    <Border Stroke="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}"
+                                            StrokeThickness="2"
+                                            BackgroundColor="{Binding WeatherBgColor}"
+                                            Padding="10,6">
+                                        <Label Text="{Binding WeatherSummary}"
+                                               FontFamily="PixelText"
+                                               FontSize="14"
+                                               TextColor="{StaticResource PrimaryTextLight}" />
+                                    </Border>
+
+                                    <!-- Edit and delete buttons -->
+                                    <HorizontalStackLayout Spacing="10" Margin="0,6,0,0">
+                                        <Button Text="EDIT"
+                                                FontFamily="PixelText"
+                                                FontSize="16"
+                                                BackgroundColor="{StaticResource ActiveAccent}"
+                                                TextColor="{StaticResource PrimaryTextLight}"
+                                                BorderColor="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}"
+                                                BorderWidth="2"
+                                                CornerRadius="0"
+                                                Padding="16,4"
+                                                Clicked="EditActivity_Clicked" />
+
+                                        <Button Text="DELETE"
+                                                FontFamily="PixelText"
+                                                FontSize="16"
+                                                BackgroundColor="{AppThemeBinding Light={StaticResource AccentPurpleLight}, Dark={StaticResource AccentPurpleDark}}"
+                                                TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"
+                                                BorderColor="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}"
+                                                BorderWidth="2"
+                                                CornerRadius="0"
+                                                Padding="16,4"
+                                                Clicked="DeleteActivity_Clicked" />
+                                    </HorizontalStackLayout>
+
+                                </VerticalStackLayout>
                             </Border>
-
-                            <!-- Linha 5: Botões EDIT e DELETE -->
-                            <HorizontalStackLayout Spacing="10" Margin="0,6,0,0">
-                                <Button Text="EDIT"
-                                        FontFamily="PixelText"
-                                        FontSize="16"
-                                        BackgroundColor="#FFEFC144"
-                                        TextColor="#1B1F3B"
-                                        BorderColor="#1B1F3B"
-                                        BorderWidth="2"
-                                        CornerRadius="0"
-                                        Padding="16,4"
-                                        Clicked="EditActivity_Clicked" />
-
-                                <Button Text="DELETE"
-                                        FontFamily="PixelText"
-                                        FontSize="16"
-                                        BackgroundColor="#FF9191E7"
-                                        TextColor="#1B1F3B"
-                                        BorderColor="#1B1F3B"
-                                        BorderWidth="2"
-                                        CornerRadius="0"
-                                        Padding="16,4"
-                                        Clicked="DeleteActivity_Clicked" />
-                            </HorizontalStackLayout>
-
-                        </VerticalStackLayout>
-                    </Border>
-                </Grid>
-            </DataTemplate>
-        </CollectionView.ItemTemplate>
-    </CollectionView>
-            
-
-        
-    </VerticalStackLayout>
-</ScrollView>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
 
 </ContentPage>
