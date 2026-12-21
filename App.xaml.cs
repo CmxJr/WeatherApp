@@ -9,6 +9,9 @@ public partial class App : Application
 	public App()
 	{
 		InitializeComponent();
+		// theme
+		string savedTheme = Preferences.Get("AppTheme", "Auto");
+		ApplyTheme(savedTheme);
 		Http.DefaultRequestHeaders.UserAgent.ParseAdd("WeatherApp/1.0 (student project)");
 		
 
@@ -49,6 +52,20 @@ public partial class App : Application
     }
 
     return $"{celsius.ToString($"F{decimals}")}°C";
+}
+
+public static void ApplyTheme(string theme)
+{
+    Preferences.Set("AppTheme", theme);
+
+    if (Current == null) return;
+
+    Current.UserAppTheme = theme switch
+    {
+        "Light" => AppTheme.Light,
+        "Dark" => AppTheme.Dark,
+        _ => AppTheme.Unspecified // "Auto"
+    };
 }
 
 	

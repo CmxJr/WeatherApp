@@ -9,6 +9,128 @@
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <!-- Theme (LIGHT / DARK)                   -->
+            <Color x:Key="PageBgLight">#FFC4CFED</Color>
+            <Color x:Key="PageBgDark">#14172B</Color>
+
+            <Color x:Key="CardBgLight">#FFFFFF</Color>
+            <Color x:Key="CardBgDark">#252A4A</Color>
+
+            <Color x:Key="PrimaryTextLight">#1B1F3B</Color>
+            <Color x:Key="PrimaryTextDark">#F2F4FF</Color>
+
+            <Color x:Key="SecondaryTextLight">#4A5280</Color>
+            <Color x:Key="SecondaryTextDark">#B8C0E0</Color>
+
+            <Color x:Key="MutedTextLight">#5C6B9C</Color>
+            <Color x:Key="MutedTextDark">#8F9AC4</Color>
+
+            <Color x:Key="BorderColorLight">#1B1F3B</Color>
+            <Color x:Key="BorderColorDark">#8E96C8</Color>
+
+            <Color x:Key="ShadowColorLight">#1B1F3B</Color>
+            <Color x:Key="ShadowColorDark">#0A0C18</Color>
+
+            <Color x:Key="ActiveAccent">#FFEFC144</Color>
+
+            <Color x:Key="AccentPurpleLight">#FF9191E7</Color>
+            <Color x:Key="AccentPurpleDark">#4E4E9A</Color>
+
+            <Color x:Key="DividerLight">#DCEBFF</Color>
+            <Color x:Key="DividerDark">#363D63</Color>
+
+            <Color x:Key="ButtonSelectedBgLight">#FFEFC144</Color>
+            <Color x:Key="ButtonSelectedBgDark">#FFEFC144</Color>
+            <Color x:Key="ButtonSelectedTextLight">#1B1F3B</Color>
+            <Color x:Key="ButtonSelectedTextDark">#1B1F3B</Color>
+
+            <!-- shared styles  -->
+            <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light={StaticResource PageBgLight}, Dark={StaticResource PageBgDark}}" />
+            </Style>
+
+            <Style x:Key="PageTitleStyle" TargetType="Label">
+                <Setter Property="FontFamily" Value="PixelTitle" />
+                <Setter Property="FontSize" Value="28" />
+                <Setter Property="TextColor"
+                        Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
+            </Style>
+
+            <Style x:Key="SectionTitleStyle" TargetType="Label">
+                <Setter Property="FontFamily" Value="PixelText" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="TextColor"
+                        Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
+            </Style>
+
+            <Style x:Key="BodyTextStyle" TargetType="Label">
+                <Setter Property="FontFamily" Value="PixelText" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="TextColor"
+                        Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
+            </Style>
+
+            <!-- Botão selecionado (ex.: opção ativa na SettingsPage) -->
+            <Style x:Key="SelectedButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource ActiveAccent}" />
+                <Setter Property="TextColor" Value="{StaticResource PrimaryTextLight}" />
+                <Setter Property="BorderColor"
+                        Value="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}" />
+                <Setter Property="FontFamily" Value="PixelTitle" />
+                <Setter Property="BorderWidth" Value="3" />
+                <Setter Property="CornerRadius" Value="0" />
+            </Style>
+
+            <!-- Botão deselecionado (respeita Light e Dark Mode) -->
+            <Style x:Key="UnselectedButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light={StaticResource CardBgLight}, Dark={StaticResource CardBgDark}}" />
+                <Setter Property="TextColor"
+                        Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
+                <Setter Property="BorderColor"
+                        Value="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}" />
+                <Setter Property="FontFamily" Value="PixelTitle" />
+                <Setter Property="BorderWidth" Value="3" />
+                <Setter Property="CornerRadius" Value="0" />
+            </Style>
+
+                        <!-- Card de personagem selecionado / deselecionado -->
+            <Style x:Key="SelectedCardStyle" TargetType="Border">
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light={StaticResource ButtonSelectedBgLight}, Dark={StaticResource ButtonSelectedBgDark}}" />
+                <Setter Property="Stroke"
+                        Value="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}" />
+                <Setter Property="StrokeThickness" Value="4" />
+                <Setter Property="Padding" Value="8" />
+            </Style>
+
+            <Style x:Key="UnselectedCardStyle" TargetType="Border">
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light={StaticResource CardBgLight}, Dark={StaticResource CardBgDark}}" />
+                <Setter Property="Stroke"
+                        Value="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}" />
+                <Setter Property="StrokeThickness" Value="3" />
+                <Setter Property="Padding" Value="8" />
+            </Style>
+
+            <!-- Texto do personagem selecionado / deselecionado -->
+            <Style x:Key="SelectedCardLabelStyle" TargetType="Label">
+                <Setter Property="FontFamily" Value="PixelTitle" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor"
+                        Value="{AppThemeBinding Light={StaticResource ButtonSelectedTextLight}, Dark={StaticResource ButtonSelectedTextDark}}" />
+                <Setter Property="HorizontalOptions" Value="Center" />
+            </Style>
+
+            <Style x:Key="UnselectedCardLabelStyle" TargetType="Label">
+                <Setter Property="FontFamily" Value="PixelTitle" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor"
+                        Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
+                <Setter Property="HorizontalOptions" Value="Center" />
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

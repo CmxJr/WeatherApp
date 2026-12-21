@@ -66,10 +66,8 @@
                         <BoxView Color="{AppThemeBinding Light=#1B1F3B, Dark=#0A0C18}" TranslationX="5" TranslationY="5" />
 
                         <Border x:Name="CatCard"
-                                Stroke="{AppThemeBinding Light=#1B1F3B, Dark=#8E96C8}"
-                                StrokeThickness="4"
-                                BackgroundColor="#FFEFC144"
-                                Padding="8">
+                                Padding="8"
+                                Style="{StaticResource UnselectedCardStyle}">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="0" />
                             </Border.StrokeShape>
@@ -90,10 +88,8 @@
 
                                 <Label x:Name="CatLabel"
                                        Text="CAT ★"
-                                       FontFamily="PixelTitle"
-                                       FontSize="14"
-                                       TextColor="#1B1F3B"
-                                       HorizontalOptions="Center" />
+                                       HorizontalOptions="Center"
+                                       Style="{StaticResource UnselectedCardLabelStyle}" />
                             </VerticalStackLayout>
                         </Border>
                     </Grid>
@@ -103,10 +99,8 @@
                         <BoxView Color="{AppThemeBinding Light=#1B1F3B, Dark=#0A0C18}" TranslationX="5" TranslationY="5" />
 
                         <Border x:Name="RobotCard"
-                                Stroke="{AppThemeBinding Light=#1B1F3B, Dark=#8E96C8}"
-                                StrokeThickness="3"
-                                BackgroundColor="White"
-                                Padding="8">
+                                Padding="8"
+                                Style="{StaticResource UnselectedCardStyle}">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="0" />
                             </Border.StrokeShape>
@@ -127,10 +121,8 @@
 
                                 <Label x:Name="RobotLabel"
                                        Text="ROBOT"
-                                       FontFamily="PixelTitle"
-                                       FontSize="14"
-                                       TextColor="#1B1F3B"
-                                       HorizontalOptions="Center" />
+                                       HorizontalOptions="Center"
+                                       Style="{StaticResource UnselectedCardLabelStyle}" />
                             </VerticalStackLayout>
                         </Border>
                     </Grid>
@@ -154,8 +146,7 @@
                         <BoxView Color="{AppThemeBinding Light=#1B1F3B, Dark=#0A0C18}" TranslationX="5" TranslationY="5" />
                         <Button x:Name="BTNCelsius"
                                 Text="°C"
-                                Style="{StaticResource UnitButtonStyle}"
-                                BackgroundColor="#FFEFC144"
+                                Style="{StaticResource ThemeButtonStyle}"
                                 Clicked="BTNCelsius_Clicked" />
                     </Grid>
 
@@ -164,8 +155,7 @@
                         <BoxView Color="{AppThemeBinding Light=#1B1F3B, Dark=#0A0C18}" TranslationX="5" TranslationY="5" />
                         <Button x:Name="BTNFahrenheit"
                                 Text="°F"
-                                Style="{StaticResource UnitButtonStyle}"
-                                BackgroundColor="White"
+                                Style="{StaticResource ThemeButtonStyle}"
                                 Clicked="BTNFahrenheit_Clicked" />
                     </Grid>
 

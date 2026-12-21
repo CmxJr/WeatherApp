@@ -24,6 +24,10 @@ public partial class SettingsPage : ContentPage
         // Highlight previous selected temperature unit
         string unit = Preferences.Get("TemperatureUnit", "C");
         HighlightUnit(isCelsius: unit == "C");
+
+        // Highlight previously selected theme (defaults to Auto)
+        string theme = Preferences.Get("AppTheme", "Auto");
+        HighlightTheme(theme);
 	}
 
     private async void BTNCelsius_Clicked(object? sender, EventArgs e)
@@ -41,8 +45,8 @@ public partial class SettingsPage : ContentPage
     // Toggles button background colors between active yellow (#FFEFC144) and inactive white
     private void HighlightUnit(bool isCelsius)
     {
-        BTNCelsius.BackgroundColor = isCelsius ? Color.FromArgb("#FFEFC144") : Colors.White;
-        BTNFahrenheit.BackgroundColor = !isCelsius ? Color.FromArgb("#FFEFC144") : Colors.White;
+        SetSelected(BTNCelsius, isCelsius);
+        SetSelected(BTNFahrenheit, !isCelsius);
     }
 
     // Visually highlights the Cat card and resets the Robot card
@@ -64,14 +68,52 @@ public partial class SettingsPage : ContentPage
     {
         bool isCat = character == "cat";
 
-        CatCard.BackgroundColor = isCat ? Color.FromArgb("#FFEFC144") : Colors.White;
-        CatCard.StrokeThickness = isCat ? 4 : 3;
-        CatLabel.Text = isCat ? "CAT ★" : "CAT";
-
-        RobotCard.BackgroundColor = !isCat ? Color.FromArgb("#FFEFC144") : Colors.White;
-        RobotCard.StrokeThickness = !isCat ? 4 : 3;
-        RobotLabel.Text = !isCat ? "ROBOT ★" : "ROBOT";
+        SetCardSelected(CatCard, CatLabel, isCat, "CAT");
+        SetCardSelected(RobotCard, RobotLabel, !isCat, "ROBOT");
     }
+
+    private void BTNThemeAuto_Clicked(object? sender, EventArgs e)
+    {
+        App.ApplyTheme("Auto");
+        HighlightTheme("Auto");
+    }
+
+    private void BTNThemeLight_Clicked(object? sender, EventArgs e)
+    {
+        App.ApplyTheme("Light");
+        HighlightTheme("Light");
+    }
+
+    private void BTNThemeDark_Clicked(object? sender, EventArgs e)
+    {
+        App.ApplyTheme("Dark");
+        HighlightTheme("Dark");    
+    }
+
+    private void HighlightTheme(string theme)
+    {
+        SetSelected(BTNThemeAuto, theme == "Auto");
+        SetSelected(BTNThemeLight, theme == "Light");
+        SetSelected(BTNThemeDark, theme == "Dark");
+    }
+
+    private static void SetSelected(Button btn, bool isSelected)
+    {
+        string key = isSelected ? "SelectedButtonStyle" : "UnselectedButtonStyle";
+        btn.Style = (Style)Application.Current!.Resources[key];
+    }
+
+    private static void SetCardSelected(Border card, Label label, bool isSelected, string name)
+{
+    string cardKey = isSelected ? "SelectedCardStyle" : "UnselectedCardStyle";
+    string labelKey = isSelected ? "SelectedCardLabelStyle" : "UnselectedCardLabelStyle";
+
+    card.Style = (Style)Application.Current!.Resources[cardKey];
+    label.Style = (Style)Application.Current!.Resources[labelKey];
+    label.Text = isSelected ? $"{name} ★" : name;
+}
+
+    
 
    
 }
