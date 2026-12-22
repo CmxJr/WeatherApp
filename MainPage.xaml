@@ -1,13 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             Shell.NavBarIsVisible="True"
              x:Class="WeatherAppTutorial.MainPage"
              Title="">
 
     <ContentPage.Resources>
         <ResourceDictionary>
-            <!-- Top bar buttons -->
+            <!-- Top bar button style -->
             <Style x:Key="TopButtonStyle" TargetType="Button">
                 <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource CardBgLight}, Dark={StaticResource CardBgDark}}" />
                 <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
@@ -19,28 +18,28 @@
                 <Setter Property="HeightRequest" Value="44" />
             </Style>
 
-            <!-- labels -->
+            <!-- Section title style -->
             <Style x:Key="TitleStyle" TargetType="Label">
                 <Setter Property="FontSize" Value="22" />
                 <Setter Property="FontFamily" Value="PixelText" />
                 <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
             </Style>
 
-            <!-- city names -->
+            <!-- City name style -->
             <Style x:Key="CityStyle" TargetType="Label">
                 <Setter Property="FontSize" Value="40" />
                 <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
                 <Setter Property="FontFamily" Value="PixelTitle" />
             </Style>
 
-            <!-- Celsius -->
+            <!-- Current weather text style -->
             <Style x:Key="BigTempStyle" TargetType="Label">
                 <Setter Property="FontFamily" Value="PixelTitle" />
-                <Setter Property="FontSize" Value="44" />
+                <Setter Property="FontSize" Value="34" />
                 <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
             </Style>
 
-            <!-- buttons -->
+            <!-- Main action button style -->
             <Style x:Key="MainButtonStyle" TargetType="Button">
                 <Setter Property="BackgroundColor" Value="{StaticResource ActiveAccent}" />
                 <Setter Property="TextColor" Value="{StaticResource PrimaryTextLight}" />
@@ -51,7 +50,7 @@
                 <Setter Property="CornerRadius" Value="0" />
             </Style>
 
-            <!-- Card -->
+            <!-- Card border style -->
             <Style x:Key="CardStyle" TargetType="Border">
                 <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}" />
                 <Setter Property="StrokeThickness" Value="3" />
@@ -63,9 +62,10 @@
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="20">
-            <!-- Top Navigation Bar -->
+
+            <!-- Top navigation bar -->
             <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10">
-                <!-- Profile Picture Space -->
+                <!-- Profile picture button -->
                 <Border Grid.Column="0"
                         WidthRequest="46"
                         HeightRequest="46"
@@ -73,9 +73,6 @@
                         StrokeThickness="3"
                         BackgroundColor="{AppThemeBinding Light={StaticResource CardBgLight}, Dark={StaticResource CardBgDark}}"
                         Padding="0">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="0" />
-                    </Border.StrokeShape>
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnProfileTapped" />
                     </Border.GestureRecognizers>
@@ -89,21 +86,21 @@
                         x:Name="BTNLocations"
                         Text="★ Favorites"
                         Style="{StaticResource TopButtonStyle}"
-                        Clicked="BTNLocations_Clicked"/>
+                        Clicked="BTNLocations_Clicked" />
 
                 <Button Grid.Column="3"
                         x:Name="BTNConfig"
                         Text="⚙️"
                         Style="{StaticResource TopButtonStyle}"
-                        Clicked="BTNConfig_Clicked"/>
+                        Clicked="BTNConfig_Clicked" />
             </Grid>
 
-            <!-- City country labels -->
+            <!-- City and location info -->
             <VerticalStackLayout Spacing="2">
-                <Label x:Name="CityLabel" Text="..." Style="{StaticResource CityStyle}" Margin="0,0,0,-8"/>
+                <Label x:Name="CityLabel" Text="..." Style="{StaticResource CityStyle}" Margin="0,0,0,-8" />
                 <Label x:Name="LBLLocation"
                        Text="Searching..."
-                       TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}"/>
+                       TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}" />
                 <Label x:Name="LBLLastUpdated"
                        Text="Last updated: --"
                        FontFamily="PixelText"
@@ -111,7 +108,7 @@
                        TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}" />
             </VerticalStackLayout>
 
-            <!-- Weather Card -->
+            <!-- Current weather card -->
             <Border Style="{StaticResource CardStyle}"
                     BackgroundColor="{AppThemeBinding Light={StaticResource AccentPurpleLight}, Dark={StaticResource AccentPurpleDark}}">
                 <Grid ColumnDefinitions="*,155" ColumnSpacing="14">
@@ -120,12 +117,14 @@
                         <Label x:Name="LBLTemp"
                                Text="--"
                                Style="{StaticResource BigTempStyle}"
-                               FontSize="34"
                                LineBreakMode="NoWrap" />
-                        <Label x:Name="LBLCurrent" Text="Current weather..." Style="{StaticResource BigTempStyle}" FontSize="20"/>
+                        <Label x:Name="LBLCurrent"
+                               Text="Current weather..."
+                               Style="{StaticResource BigTempStyle}"
+                               FontSize="20" />
                     </VerticalStackLayout>
 
-                    <!-- Character Portrait Box -->
+                    <!-- Character portrait -->
                     <Border Grid.Column="1"
                             Stroke="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}"
                             StrokeThickness="3"
@@ -137,53 +136,53 @@
                         <Image x:Name="IMGCharacter"
                                Aspect="AspectFill"
                                HorizontalOptions="Fill"
-                               VerticalOptions="Fill"/>
+                               VerticalOptions="Fill" />
                     </Border>
 
                 </Grid>
             </Border>
 
-            <!-- Next 5 Days Forecast Card -->
+            <!-- Five-day forecast card -->
             <Border Style="{StaticResource CardStyle}">
                 <VerticalStackLayout Spacing="8">
 
-                    <Label Text="NEXT 5 DAYS" Style="{StaticResource TitleStyle}"/>
+                    <Label Text="NEXT 5 DAYS" Style="{StaticResource TitleStyle}" />
 
-                    <!-- Table Headers -->
+                    <!-- Forecast table header -->
                     <Grid ColumnDefinitions="60,*,65,80" Padding="0,4">
-                        <Label Grid.Column="0" Text="Day" TextColor="{AppThemeBinding Light={StaticResource MutedTextLight}, Dark={StaticResource MutedTextDark}}" FontSize="14"/>
-                        <Label Grid.Column="1" Text="Max / Min" TextColor="{AppThemeBinding Light={StaticResource MutedTextLight}, Dark={StaticResource MutedTextDark}}" FontSize="14" HorizontalTextAlignment="Center"/>
-                        <Label Grid.Column="2" Text="Rain" TextColor="{AppThemeBinding Light={StaticResource MutedTextLight}, Dark={StaticResource MutedTextDark}}" FontSize="14" HorizontalTextAlignment="End"/>
-                        <Label Grid.Column="3" Text="Wind" TextColor="{AppThemeBinding Light={StaticResource MutedTextLight}, Dark={StaticResource MutedTextDark}}" FontSize="14" HorizontalTextAlignment="End"/>
+                        <Label Grid.Column="0" Text="Day" TextColor="{AppThemeBinding Light={StaticResource MutedTextLight}, Dark={StaticResource MutedTextDark}}" FontSize="14" />
+                        <Label Grid.Column="1" Text="Max / Min" TextColor="{AppThemeBinding Light={StaticResource MutedTextLight}, Dark={StaticResource MutedTextDark}}" FontSize="14" HorizontalTextAlignment="Center" />
+                        <Label Grid.Column="2" Text="Rain" TextColor="{AppThemeBinding Light={StaticResource MutedTextLight}, Dark={StaticResource MutedTextDark}}" FontSize="14" HorizontalTextAlignment="End" />
+                        <Label Grid.Column="3" Text="Wind" TextColor="{AppThemeBinding Light={StaticResource MutedTextLight}, Dark={StaticResource MutedTextDark}}" FontSize="14" HorizontalTextAlignment="End" />
                     </Grid>
 
-                    <!-- Table Rows (generated from C# list) -->
+                    <!-- Forecast table rows -->
                     <VerticalStackLayout x:Name="ForecastList" Spacing="0">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate>
                                 <VerticalStackLayout>
                                     <Grid ColumnDefinitions="60,*,65,80" Padding="0,10">
-                                        <Label Grid.Column="0" Text="{Binding DayName}" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"/>
-                                        <Label Grid.Column="1" Text="{Binding TempRange}" HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"/>
-                                        <Label Grid.Column="2" Text="{Binding RainChance}" HorizontalTextAlignment="End" TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"/>
-                                        <Label Grid.Column="3" Text="{Binding WindSpeed}" HorizontalTextAlignment="End" TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"/>
+                                        <Label Grid.Column="0" Text="{Binding DayName}" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
+                                        <Label Grid.Column="1" Text="{Binding TempRange}" HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
+                                        <Label Grid.Column="2" Text="{Binding RainChance}" HorizontalTextAlignment="End" TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
+                                        <Label Grid.Column="3" Text="{Binding WindSpeed}" HorizontalTextAlignment="End" TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
                                     </Grid>
-                                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light={StaticResource DividerLight}, Dark={StaticResource DividerDark}}"/>
+                                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light={StaticResource DividerLight}, Dark={StaticResource DividerDark}}" />
                                 </VerticalStackLayout>
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>
 
-                    <!-- Status label for offline mode -->
+                    <!-- Offline status label -->
                     <Label x:Name="LBLForecast"
                            Text=""
                            FontSize="13"
-                           TextColor="{AppThemeBinding Light={StaticResource MutedTextLight}, Dark={StaticResource MutedTextDark}}"/>
+                           TextColor="{AppThemeBinding Light={StaticResource MutedTextLight}, Dark={StaticResource MutedTextDark}}" />
 
                 </VerticalStackLayout>
             </Border>
 
-            <!-- Update Location Button with Shadow -->
+            <!-- Update location button -->
             <Grid>
                 <BoxView Color="{AppThemeBinding Light={StaticResource ShadowColorLight}, Dark={StaticResource ShadowColorDark}}"
                          TranslationX="5"
@@ -191,9 +190,10 @@
                 <Button x:Name="BTNUpdateLocation"
                         Text="UPDATE LOCATION"
                         Style="{StaticResource MainButtonStyle}"
-                        Clicked="BTNUpdateLocation_Clicked"/>
+                        Clicked="BTNUpdateLocation_Clicked" />
             </Grid>
 
+            <!-- Navigation buttons card -->
             <Border Style="{StaticResource CardStyle}"
                     BackgroundColor="{AppThemeBinding Light={StaticResource AccentPurpleLight}, Dark={StaticResource AccentPurpleDark}}">
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
@@ -205,7 +205,7 @@
                     <Button x:Name="BTNActivitPlanner"
                             Text="ACTIVITY PLANNER"
                             Style="{StaticResource MainButtonStyle}"
-                            Clicked="BTNActivitPlanner_Clicked"/>
+                            Clicked="BTNActivitPlanner_Clicked" />
 
                     <BoxView Grid.Column="1"
                              Color="{AppThemeBinding Light={StaticResource ShadowColorLight}, Dark={StaticResource ShadowColorDark}}"
@@ -216,12 +216,12 @@
                             x:Name="BTNCompare"
                             Text="COMPARE WEATHER"
                             Style="{StaticResource MainButtonStyle}"
-                            Clicked="BTNCompare_Clicked"/>
+                            Clicked="BTNCompare_Clicked" />
 
                 </Grid>
             </Border>
 
-            <!-- Open-Meteo Attribution -->
+            <!-- Open-Meteo attribution -->
             <Label Text="Weather data by Open-Meteo.com"
                    FontFamily="PixelText"
                    FontSize="13"
