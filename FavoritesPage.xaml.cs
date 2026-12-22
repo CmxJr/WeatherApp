@@ -1,23 +1,24 @@
 using System.Collections.ObjectModel;
 using System.Text.Json;
+
 namespace WeatherAppTutorial;
+
 public partial class FavoritesPage : ContentPage
 {
-    // Holds the predefined cities and notifies the CollectionView when items are loaded
+    // Holds the predefined cities and notifies the CollectionView when items change
     private ObservableCollection<CityLocation> _allCities = new();
+
     public FavoritesPage()
     {
         InitializeComponent();
-        LoadPredefinedCities(); //Populate the in-memory list with cities
+        LoadPredefinedCities();
         CitiesCollection.ItemsSource = _allCities;
     }
 
-    // Runs every time the user navigates to FavouritesPage
+    // Restores saved favorite cities from local JSON storage whenever the page appears
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-
-        // 3. Restore previously saved favorites from favourites.json on disk
         await LoadFavouritesAsync();
     }
 
@@ -38,18 +39,16 @@ public partial class FavoritesPage : ContentPage
         };
     }
 
-    // Builds the file path inside the app's private data folder
-    private string GetFavouritesPath()
-    {
-        return Path.Combine(FileSystem.Current.AppDataDirectory, "favourites.json");
-    }
+    // Builds the file path inside the app's private local data directory
+    private static string GetFavouritesPath() =>
+        Path.Combine(FileSystem.Current.AppDataDirectory, "favourites.json");
 
+    // Reads and deserializes the saved JSON file to restore favorite flags on the city list
     private async Task LoadFavouritesAsync()
     {
         try
         {
             string path = GetFavouritesPath();
-
             // First-run safety
             if (!File.Exists(path))
                 return;
@@ -58,7 +57,7 @@ public partial class FavoritesPage : ContentPage
             string json = await File.ReadAllTextAsync(path);
             var savedFavorites = JsonSerializer.Deserialize<List<CityLocation>>(json) ?? new List<CityLocation>();
 
-            // Match each predefined city against the saved list to update its star icon (☆ -> ★)
+            // Match each city against the saved list (case-insensitive) to update its star state
             foreach (var city in _allCities)
             {
                 city.IsFavorite = savedFavorites.Any(f =>
@@ -67,11 +66,12 @@ public partial class FavoritesPage : ContentPage
         }
         catch (Exception ex)
         {
-            // Handles corrupted JSON or read errors safely (required by Section 5.3)
-            await DisplayAlertAsync("Load Error", $"Could not load favourites: {ex.Message}", "OK");
+            // Safeguards against corrupted JSON or file read errors
+            await DisplayAlertAsync("Load Error", $"Could not load favorites: {ex.Message}", "OK");
         }
     }
 
+    // Filters favorite cities, serializes them as indented JSON, and writes them to disk
     private async Task SaveFavouritesAsync()
     {
         try
@@ -91,18 +91,13 @@ public partial class FavoritesPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlertAsync("Save Error", $"Could not save favourites: {ex.Message}", "OK");
+            await DisplayAlertAsync("Save Error", $"Could not save favorites: {ex.Message}", "OK");
         }
     }
 
-    private async void BTNaddNewCity_Clicked(object? sender, EventArgs e)
-	{
-		await DisplayAlertAsync("Add New City", "Add new city screen coming soon.", "OK");
-	}
-
+    // Toggles the clicked city's favorite status and immediately persists the updated list
     private async void BTNToggleFavourite_Clicked(object? sender, EventArgs e)
-	{
-		// Identify which CityLocation object belongs to the specific button that was clicked
+    {
         if (sender is Button btn && btn.BindingContext is CityLocation selectedCity)
         {
             // Flip IsFavorite (true <-> false)
@@ -111,8 +106,5 @@ public partial class FavoritesPage : ContentPage
             // Immediately persist the updated list to disk
             await SaveFavouritesAsync();
         }
-	}
-
-
-   
+    }
 }

@@ -6,14 +6,14 @@
 
     <ContentPage.Resources>
         <ResourceDictionary>
-            <!-- Main Title Style -->
+            <!-- Page title style -->
             <Style x:Key="CityStyle" TargetType="Label">
                 <Setter Property="FontSize" Value="40" />
                 <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
                 <Setter Property="FontFamily" Value="PixelTitle" />
             </Style>
 
-            <!-- Square Star Button Style -->
+            <!-- Favorite toggle button style -->
             <Style x:Key="StarButtonStyle" TargetType="Button">
                 <Setter Property="BackgroundColor" Value="{StaticResource ActiveAccent}" />
                 <Setter Property="TextColor" Value="{StaticResource PrimaryTextLight}" />
@@ -26,7 +26,7 @@
                 <Setter Property="HeightRequest" Value="46" />
             </Style>
 
-            <!-- Card Style -->
+            <!-- City card style -->
             <Style x:Key="CardStyle" TargetType="Border">
                 <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}" />
                 <Setter Property="StrokeThickness" Value="3" />
@@ -36,52 +36,50 @@
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <ScrollView>
-        <Grid RowDefinitions="Auto,*"
-              Padding="20"
-              RowSpacing="16">
+    <Grid RowDefinitions="Auto,*"
+          Padding="20"
+          RowSpacing="16">
 
-            <!-- Main Label -->
-            <Label Grid.Row="0"
-                   x:Name="FavoritesLabel"
-                   Text="Favorites"
-                   Style="{StaticResource CityStyle}" />
+        <!-- Page title -->
+        <Label Grid.Row="0"
+               x:Name="FavoritesLabel"
+               Text="Favorites"
+               Style="{StaticResource CityStyle}" />
 
-            <!-- Cities list -->
-            <CollectionView Grid.Row="1"
-                            x:Name="CitiesCollection">
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
-                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <!-- Cities list -->
+        <CollectionView Grid.Row="1"
+                        x:Name="CitiesCollection">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
 
-                                <!-- City and Country -->
-                                <VerticalStackLayout Grid.Column="0"
-                                                     VerticalOptions="Center"
-                                                     Spacing="2">
-                                    <Label Text="{Binding City}"
-                                           FontFamily="PixelText"
-                                           FontSize="22"
-                                           TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
-                                    <Label Text="{Binding Country}"
-                                           TextColor="{AppThemeBinding Light={StaticResource MutedTextLight}, Dark={StaticResource MutedTextDark}}"
-                                           FontSize="14" />
-                                </VerticalStackLayout>
+                            <!-- City and country -->
+                            <VerticalStackLayout Grid.Column="0"
+                                                 VerticalOptions="Center"
+                                                 Spacing="2">
+                                <Label Text="{Binding City}"
+                                       FontFamily="PixelText"
+                                       FontSize="22"
+                                       TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
+                                <Label Text="{Binding Country}"
+                                       TextColor="{AppThemeBinding Light={StaticResource MutedTextLight}, Dark={StaticResource MutedTextDark}}"
+                                       FontSize="14" />
+                            </VerticalStackLayout>
 
-                                <!-- Star Button -->
-                                <Button Grid.Column="1"
-                                        Text="{Binding StarIcon}"
-                                        Style="{StaticResource StarButtonStyle}"
-                                        VerticalOptions="Center"
-                                        Clicked="BTNToggleFavourite_Clicked" />
+                            <!-- Favorite toggle button -->
+                            <Button Grid.Column="1"
+                                    Text="{Binding StarIcon}"
+                                    Style="{StaticResource StarButtonStyle}"
+                                    VerticalOptions="Center"
+                                    Clicked="BTNToggleFavourite_Clicked" />
 
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
 
-        </Grid>
-    </ScrollView>
+    </Grid>
 
 </ContentPage>
