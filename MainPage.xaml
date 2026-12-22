@@ -196,27 +196,29 @@
             <!-- Navigation buttons card -->
             <Border Style="{StaticResource CardStyle}"
                     BackgroundColor="{AppThemeBinding Light={StaticResource AccentPurpleLight}, Dark={StaticResource AccentPurpleDark}}">
-                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
 
-                    <BoxView Color="{AppThemeBinding Light={StaticResource ShadowColorLight}, Dark={StaticResource ShadowColorDark}}"
-                             TranslationX="5"
-                             TranslationY="5" />
+                    <!-- Activity Planner button with shadow -->
+                    <Grid Grid.Column="0" Margin="0,0,5,5">
+                        <BoxView Color="{AppThemeBinding Light={StaticResource ShadowColorLight}, Dark={StaticResource ShadowColorDark}}"
+                                TranslationX="5"
+                                TranslationY="5" />
+                        <Button x:Name="BTNActivitPlanner"
+                                Text="ACTIVITY PLANNER"
+                                Style="{StaticResource MainButtonStyle}"
+                                Clicked="BTNActivityPlanner_Clicked" />
+                    </Grid>
 
-                    <Button x:Name="BTNActivitPlanner"
-                            Text="ACTIVITY PLANNER"
-                            Style="{StaticResource MainButtonStyle}"
-                            Clicked="BTNActivityPlanner_Clicked" />
-
-                    <BoxView Grid.Column="1"
-                             Color="{AppThemeBinding Light={StaticResource ShadowColorLight}, Dark={StaticResource ShadowColorDark}}"
-                             TranslationX="5"
-                             TranslationY="5" />
-
-                    <Button Grid.Column="1"
-                            x:Name="BTNCompare"
-                            Text="COMPARE WEATHER"
-                            Style="{StaticResource MainButtonStyle}"
-                            Clicked="BTNCompare_Clicked" />
+                    <!-- Compare Weather button with shadow -->
+                    <Grid Grid.Column="1" Margin="0,0,5,5">
+                        <BoxView Color="{AppThemeBinding Light={StaticResource ShadowColorLight}, Dark={StaticResource ShadowColorDark}}"
+                                TranslationX="5"
+                                TranslationY="5" />
+                        <Button x:Name="BTNCompare"
+                                Text="COMPARE WEATHER"
+                                Style="{StaticResource MainButtonStyle}"
+                                Clicked="BTNCompare_Clicked" />
+                    </Grid>
 
                 </Grid>
             </Border>

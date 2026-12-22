@@ -2,10 +2,11 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WeatherAppTutorial.ActivityEditPage"
-             Title="">
+            Title="">
 
     <ContentPage.Resources>
         <ResourceDictionary>
+            <!-- Main action button style -->
             <Style x:Key="MainButtonStyle" TargetType="Button">
                 <Setter Property="BackgroundColor" Value="{StaticResource ActiveAccent}" />
                 <Setter Property="TextColor" Value="{StaticResource PrimaryTextLight}" />
@@ -14,6 +15,21 @@
                 <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}" />
                 <Setter Property="BorderWidth" Value="3" />
                 <Setter Property="CornerRadius" Value="0" />
+            </Style>
+
+            <!-- Field label style -->
+            <Style x:Key="FieldLabelStyle" TargetType="Label">
+                <Setter Property="FontFamily" Value="PixelText" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
+            </Style>
+
+            <!-- Input border style -->
+            <Style x:Key="InputBorderStyle" TargetType="Border">
+                <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}" />
+                <Setter Property="StrokeThickness" Value="2" />
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource CardBgLight}, Dark={StaticResource CardBgDark}}" />
+                <Setter Property="Padding" Value="8,2" />
             </Style>
         </ResourceDictionary>
     </ContentPage.Resources>
@@ -30,14 +46,8 @@
 
             <!-- Activity title -->
             <VerticalStackLayout Spacing="4">
-                <Label Text="Title *"
-                       FontFamily="PixelText"
-                       FontSize="18"
-                       TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
-                <Border Stroke="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}"
-                        StrokeThickness="2"
-                        BackgroundColor="{AppThemeBinding Light={StaticResource CardBgLight}, Dark={StaticResource CardBgDark}}"
-                        Padding="8,2">
+                <Label Text="Title *" Style="{StaticResource FieldLabelStyle}" />
+                <Border Style="{StaticResource InputBorderStyle}">
                     <Entry x:Name="TitleEntry"
                            Placeholder="e.g. Walk in the park"
                            TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"
@@ -47,16 +57,10 @@
 
             <!-- Location (favorite cities only) -->
             <VerticalStackLayout Spacing="4">
-                <Label Text="Location *"
-                       FontFamily="PixelText"
-                       FontSize="18"
-                       TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
-                <Border Stroke="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}"
-                        StrokeThickness="2"
-                        BackgroundColor="{AppThemeBinding Light={StaticResource CardBgLight}, Dark={StaticResource CardBgDark}}"
-                        Padding="8,2">
+                <Label Text="Location *" Style="{StaticResource FieldLabelStyle}" />
+                <Border Style="{StaticResource InputBorderStyle}">
                     <Picker x:Name="LocationPicker"
-                            Title="Select a favourite city"
+                            Title="Select a favorite city"
                             TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"
                             TitleColor="{AppThemeBinding Light={StaticResource MutedTextLight}, Dark={StaticResource MutedTextDark}}" />
                 </Border>
@@ -64,14 +68,8 @@
 
             <!-- Date -->
             <VerticalStackLayout Spacing="4">
-                <Label Text="Date *"
-                       FontFamily="PixelText"
-                       FontSize="18"
-                       TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
-                <Border Stroke="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}"
-                        StrokeThickness="2"
-                        BackgroundColor="{AppThemeBinding Light={StaticResource CardBgLight}, Dark={StaticResource CardBgDark}}"
-                        Padding="8,2">
+                <Label Text="Date *" Style="{StaticResource FieldLabelStyle}" />
+                <Border Style="{StaticResource InputBorderStyle}">
                     <DatePicker x:Name="ActivityDatePicker"
                                 Format="dd/MM/yyyy"
                                 TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
@@ -80,14 +78,8 @@
 
             <!-- Notes (optional) -->
             <VerticalStackLayout Spacing="4">
-                <Label Text="Notes (optional)"
-                       FontFamily="PixelText"
-                       FontSize="18"
-                       TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
-                <Border Stroke="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}"
-                        StrokeThickness="2"
-                        BackgroundColor="{AppThemeBinding Light={StaticResource CardBgLight}, Dark={StaticResource CardBgDark}}"
-                        Padding="8,4">
+                <Label Text="Notes (optional)" Style="{StaticResource FieldLabelStyle}" />
+                <Border Style="{StaticResource InputBorderStyle}" Padding="8,4">
                     <Editor x:Name="NotesEditor"
                             Placeholder="Bring a rain jacket, sunscreen..."
                             HeightRequest="100"

@@ -17,7 +17,7 @@
 		<MauiXamlInflator>SourceGen</MauiXamlInflator>
 
 		<!-- Display name -->
-		<ApplicationTitle>WeatherAppTutorial</ApplicationTitle>
+		<ApplicationTitle>WeatherApp</ApplicationTitle>
 
 		<!-- App Identifier -->
 		<ApplicationId>com.companyname.weatherapptutorial</ApplicationId>
