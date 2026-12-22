@@ -241,4 +241,9 @@ public partial class MainPage : ContentPage
 	{
 		await Shell.Current.GoToAsync(nameof(SettingsPage));
 	}
+	// Opens the Open-Meteo website in the default browser for CC-BY 4.0 attribution
+	private async void OnOpenMeteoTapped(object? sender, TappedEventArgs e)
+	{
+		await Launcher.Default.OpenAsync("https://open-meteo.com/");
+	}
 }

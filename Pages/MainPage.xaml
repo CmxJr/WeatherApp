@@ -203,7 +203,7 @@
                         <BoxView Color="{AppThemeBinding Light={StaticResource ShadowColorLight}, Dark={StaticResource ShadowColorDark}}"
                                 TranslationX="5"
                                 TranslationY="5" />
-                        <Button x:Name="BTNActivitPlanner"
+                        <Button x:Name="BTNActivityPlanner"
                                 Text="ACTIVITY PLANNER"
                                 Style="{StaticResource MainButtonStyle}"
                                 Clicked="BTNActivityPlanner_Clicked" />
@@ -223,12 +223,18 @@
                 </Grid>
             </Border>
 
-            <!-- Open-Meteo attribution -->
+           <!-- Open-Meteo attribution link -->
             <Label Text="Weather data by Open-Meteo.com"
-                   FontFamily="PixelText"
-                   FontSize="13"
-                   TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"
-                   HorizontalTextAlignment="Center" />
+                TextDecorations="Underline"
+                FontFamily="PixelText"
+                FontSize="13"
+                TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"
+                HorizontalTextAlignment="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnOpenMeteoTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+                            
 
         </VerticalStackLayout>
     </ScrollView>
