@@ -19,17 +19,27 @@ public partial class ProfilePage : ContentPage
 	{
 		try
         {
-            var result = await MediaPicker.Default.PickPhotoAsync(new MediaPickerOptions
-            {
-                Title = "Select a profile picture"
-            });
-            
+            // Workaround: FilePicker.Default.PickAsync returns null on MacCatalyst, so MediaPicker.PickPhotosAsync
+            // is used only on macOS (non-obsolete API) while Android and Windows use FilePicker as required.
+            FileResult? result;
 
-            // Stop if the user cancelled the picker
-            if (result == null)
-            {
-                return;
-            }
+            #if MACCATALYST
+                var photos = await MediaPicker.Default.PickPhotosAsync(new MediaPickerOptions
+                {
+                    Title = "Select a profile picture",
+                    SelectionLimit = 1
+                });
+                result = photos?.FirstOrDefault();
+            #else
+                result = await FilePicker.Default.PickAsync(new PickOptions
+                {
+                    PickerTitle = "Select a profile picture",
+                    FileTypes = FilePickerFileType.Images
+                });
+            #endif
+
+                if (result == null)
+                    return;
 
             // Build a permanent destination path inside the app's local data directory
             string extension = Path.GetExtension(result.FileName);
