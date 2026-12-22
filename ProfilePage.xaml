@@ -6,6 +6,7 @@
 
     <ContentPage.Resources>
         <ResourceDictionary>
+            <!-- Main action button style -->
             <Style x:Key="MainButtonStyle" TargetType="Button">
                 <Setter Property="BackgroundColor" Value="{StaticResource ActiveAccent}" />
                 <Setter Property="TextColor" Value="{StaticResource PrimaryTextLight}" />
@@ -23,14 +24,14 @@
                          VerticalOptions="Center"
                          HorizontalOptions="Center">
 
-        <!-- Title -->
+        <!-- Page title -->
         <Label Text="Profile Picture"
                FontFamily="PixelTitle"
                FontSize="26"
                TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"
                HorizontalOptions="Center" />
 
-        <!-- Square profile picture frame -->
+        <!-- Profile picture frame -->
         <Border Stroke="{AppThemeBinding Light={StaticResource BorderColorLight}, Dark={StaticResource BorderColorDark}}"
                 StrokeThickness="3"
                 BackgroundColor="{AppThemeBinding Light={StaticResource CardBgLight}, Dark={StaticResource CardBgDark}}"
@@ -38,21 +39,15 @@
                 WidthRequest="220"
                 HeightRequest="220"
                 HorizontalOptions="Center">
-            <Border.StrokeShape>
-                <RoundRectangle CornerRadius="0" />
-            </Border.StrokeShape>
-
             <Image x:Name="ProfileImage"
                    Aspect="AspectFill"
-                   Source="cat_profile.jpeg"
-                   HorizontalOptions="Fill"
-                   VerticalOptions="Fill" />
+                   Source="cat_profile.jpeg" />
         </Border>
 
         <!-- Action buttons -->
         <VerticalStackLayout Spacing="14" WidthRequest="260">
 
-            <!-- Update profile picture button -->
+            <!-- Update picture button -->
             <Grid>
                 <BoxView Color="{AppThemeBinding Light={StaticResource ShadowColorLight}, Dark={StaticResource ShadowColorDark}}"
                          TranslationX="5"
@@ -63,7 +58,7 @@
                         Clicked="BTNUpdatePicture_Clicked" />
             </Grid>
 
-            <!-- Delete button -->
+            <!-- Delete picture button -->
             <Grid>
                 <BoxView Color="{AppThemeBinding Light={StaticResource ShadowColorLight}, Dark={StaticResource ShadowColorDark}}"
                          TranslationX="5"
