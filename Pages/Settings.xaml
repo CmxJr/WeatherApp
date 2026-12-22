@@ -6,24 +6,14 @@
 
     <ContentPage.Resources>
         <ResourceDictionary>
+            <!-- Section title style -->
             <Style x:Key="SectionTitleStyle" TargetType="Label">
                 <Setter Property="FontFamily" Value="PixelText" />
                 <Setter Property="FontSize" Value="20" />
                 <Setter Property="TextColor" Value="{AppThemeBinding Light=#1B1F3B, Dark=#F2F4FF}" />
             </Style>
 
-            <Style x:Key="UnitButtonStyle" TargetType="Button">
-                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=White, Dark=#252A4A}" />
-                <Setter Property="TextColor" Value="{AppThemeBinding Light=#1B1F3B, Dark=#F2F4FF}" />
-                <Setter Property="FontFamily" Value="PixelTitle" />
-                <Setter Property="FontSize" Value="24" />
-                <Setter Property="BorderColor" Value="{AppThemeBinding Light=#1B1F3B, Dark=#8E96C8}" />
-                <Setter Property="BorderWidth" Value="3" />
-                <Setter Property="CornerRadius" Value="0" />
-                <Setter Property="HeightRequest" Value="70" />
-            </Style>
-
-            <!-- Theme Button -->
+            <!-- Option button style -->
             <Style x:Key="ThemeButtonStyle" TargetType="Button">
                 <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=White, Dark=#252A4A}" />
                 <Setter Property="TextColor" Value="{AppThemeBinding Light=#1B1F3B, Dark=#F2F4FF}" />
@@ -43,14 +33,14 @@
                              Spacing="24"
                              VerticalOptions="Center">
 
-            <!-- Page Header -->
+            <!-- Page header -->
             <Label Text="SETTINGS"
                    FontFamily="PixelTitle"
                    FontSize="28"
                    TextColor="{AppThemeBinding Light=#1B1F3B, Dark=#F2F4FF}"
                    HorizontalOptions="Center" />
 
-            <!-- SECTION 1: SELECT CHARACTER -->
+            <!-- Character selection -->
             <VerticalStackLayout Spacing="12">
                 <Label Text="SELECT CHARACTER"
                        Style="{StaticResource SectionTitleStyle}"
@@ -60,16 +50,13 @@
                       ColumnSpacing="16"
                       HorizontalOptions="Center">
 
-                    <!-- CAT CHARACTER BUTTON -->
+                    <!-- Cat character card -->
                     <Grid Grid.Column="0" WidthRequest="145" HeightRequest="175">
                         <BoxView Color="{AppThemeBinding Light=#1B1F3B, Dark=#0A0C18}" TranslationX="5" TranslationY="5" />
 
                         <Border x:Name="CatCard"
                                 Padding="8"
                                 Style="{StaticResource UnselectedCardStyle}">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="0" />
-                            </Border.StrokeShape>
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Tapped="OnCatSelected" />
                             </Border.GestureRecognizers>
@@ -93,16 +80,13 @@
                         </Border>
                     </Grid>
 
-                    <!-- ROBOT CHARACTER BUTTON -->
+                    <!-- Robot character card -->
                     <Grid Grid.Column="1" WidthRequest="145" HeightRequest="175">
                         <BoxView Color="{AppThemeBinding Light=#1B1F3B, Dark=#0A0C18}" TranslationX="5" TranslationY="5" />
 
                         <Border x:Name="RobotCard"
                                 Padding="8"
                                 Style="{StaticResource UnselectedCardStyle}">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="0" />
-                            </Border.StrokeShape>
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Tapped="OnRobotSelected" />
                             </Border.GestureRecognizers>
@@ -129,7 +113,7 @@
                 </Grid>
             </VerticalStackLayout>
 
-            <!-- SECTION 2: TEMPERATURE UNIT -->
+            <!-- Temperature unit selection -->
             <VerticalStackLayout Spacing="12">
                 <Label Text="TEMPERATURE UNIT"
                        Style="{StaticResource SectionTitleStyle}"
@@ -140,7 +124,6 @@
                       WidthRequest="306"
                       HorizontalOptions="Center">
 
-                    <!-- CELSIUS BUTTON -->
                     <Grid Grid.Column="0">
                         <BoxView Color="{AppThemeBinding Light=#1B1F3B, Dark=#0A0C18}" TranslationX="5" TranslationY="5" />
                         <Button x:Name="BTNCelsius"
@@ -149,7 +132,6 @@
                                 Clicked="BTNCelsius_Clicked" />
                     </Grid>
 
-                    <!-- FAHRENHEIT BUTTON -->
                     <Grid Grid.Column="1">
                         <BoxView Color="{AppThemeBinding Light=#1B1F3B, Dark=#0A0C18}" TranslationX="5" TranslationY="5" />
                         <Button x:Name="BTNFahrenheit"
@@ -161,7 +143,7 @@
                 </Grid>
             </VerticalStackLayout>
 
-            <!-- SECTION 3: DARK MODE (AUTO / LIGHT / DARK) -->
+            <!-- Appearance theme selection -->
             <VerticalStackLayout Spacing="12">
                 <Label Text="DARK MODE"
                        Style="{StaticResource SectionTitleStyle}"

@@ -1,20 +1,20 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
+
 namespace WeatherAppTutorial;
 
-// Implements INotifyPropertyChanged so the UI updates
+// Model for a city location; implements INotifyPropertyChanged so the UI updates automatically
 public class CityLocation : INotifyPropertyChanged
-{ 
+{
     private bool _isFavorite;
-    //public properties
-    public string City { get; set; } = ""; //Inicial value to avoid null reference exceptions
+
+    public string City { get; set; } = ""; // Initial value to avoid null reference warnings
     public double Latitude { get; set; }
     public double Longitude { get; set; }
     public string Country { get; set; } = "";
 
-    // UI-only state
-    //JsonIgnore attribute to prevent serialization of the IsFavorite property
+    // UI-only state; excluded from JSON serialization
     [JsonIgnore]
     public bool IsFavorite
     {
@@ -26,22 +26,22 @@ public class CityLocation : INotifyPropertyChanged
                 _isFavorite = value;
                 // Notify XAML bindings that both IsFavorite and StarIcon need to refresh
                 OnPropertyChanged();
-                OnPropertyChanged(nameof(StarIcon)); // Notify that IsFavorite has changed
-
+                OnPropertyChanged(nameof(StarIcon));
             }
         }
     }
-    // Derived UI property: updates automatically whenever IsFavorite changes
+
+    // Derived UI property that updates whenever IsFavorite changes
     [JsonIgnore]
     public string StarIcon => IsFavorite ? "★" : "☆";
 
-    //empty constructor
+    // Parameterless constructor required for JSON deserialization
     public CityLocation()
     {
     }
 
     // Convenience constructor used to populate the predefined city list
-    public CityLocation(string city, string country,double latitude, double longitude)
+    public CityLocation(string city, string country, double latitude, double longitude)
     {
         City = city;
         Country = country;
@@ -51,12 +51,9 @@ public class CityLocation : INotifyPropertyChanged
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    // Triggers the UI refresh for the specific property that changed
-   protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+    // Triggers a UI refresh for the property that changed
+    protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
-    
 }
-
-

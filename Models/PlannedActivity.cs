@@ -1,12 +1,15 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
+
 namespace WeatherAppTutorial;
 
+// Model for a single planned activity persisted in activities.json
+// Implements INotifyPropertyChanged so UI updates automatically when values change
 public class PlannedActivity : INotifyPropertyChanged
 {
     private bool _isCompleted;
-    private string _weatherSummary =  "Loading forecast...";
+    private string _weatherSummary = "Loading forecast...";
     private string _weatherBgColor = "#E2E6F3";
 
     public string Id { get; set; } = Guid.NewGuid().ToString();
@@ -17,7 +20,7 @@ public class PlannedActivity : INotifyPropertyChanged
     public double Latitude { get; set; }
     public double Longitude { get; set; }
 
-    public bool IsCompleted 
+    public bool IsCompleted
     {
         get => _isCompleted;
         set
@@ -26,13 +29,12 @@ public class PlannedActivity : INotifyPropertyChanged
             {
                 _isCompleted = value;
                 OnPropertyChanged();
-                OnPropertyChanged(nameof(CardBgColor));
                 OnPropertyChanged(nameof(TitleDecorations));
-                OnPropertyChanged(nameof(TitleOpacity));
             }
         }
     }
 
+    // Properties marked with [JsonIgnore] are display-only and not saved to disk
     [JsonIgnore]
     public string WeatherSummary
     {
@@ -46,7 +48,6 @@ public class PlannedActivity : INotifyPropertyChanged
             }
         }
     }
-    
 
     [JsonIgnore]
     public string WeatherBgColor
@@ -69,14 +70,8 @@ public class PlannedActivity : INotifyPropertyChanged
     public bool HasNotes => !string.IsNullOrWhiteSpace(Notes);
 
     [JsonIgnore]
-    public Color CardBgColor => IsCompleted ? Color.FromArgb("#E2E6F3") : Colors.White;
-
-    [JsonIgnore]
     public TextDecorations TitleDecorations =>
         IsCompleted ? TextDecorations.Strikethrough : TextDecorations.None;
-
-    [JsonIgnore]
-    public double TitleOpacity => IsCompleted ? 0.6 : 1.0;
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -85,4 +80,3 @@ public class PlannedActivity : INotifyPropertyChanged
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }
-    

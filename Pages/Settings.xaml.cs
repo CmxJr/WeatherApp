@@ -1,4 +1,5 @@
 namespace WeatherAppTutorial;
+
 public partial class SettingsPage : ContentPage
 {
     public SettingsPage()
@@ -6,43 +7,39 @@ public partial class SettingsPage : ContentPage
         InitializeComponent();
     }
 
-    protected override async void OnAppearing()
-	{
-        
-		base.OnAppearing();
-        //Highlight previus selected character
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        // Highlight previously selected character
         string character = Preferences.Get("SelectedCharacter", "");
-        if(character == "cat")
+        if (character == "cat" || character == "robot")
         {
-            HighlightCharacter("cat");
-        }
-        else if(character == "robot")
-        {
-            HighlightCharacter("robot");
+            HighlightCharacter(character);
         }
 
-        // Highlight previous selected temperature unit
+        // Highlight previously selected temperature unit (defaults to Celsius)
         string unit = Preferences.Get("TemperatureUnit", "C");
         HighlightUnit(isCelsius: unit == "C");
 
         // Highlight previously selected theme (defaults to Auto)
         string theme = Preferences.Get("AppTheme", "Auto");
         HighlightTheme(theme);
-	}
+    }
 
-    private async void BTNCelsius_Clicked(object? sender, EventArgs e)
-	{
-		HighlightUnit(isCelsius: true);
+    private void BTNCelsius_Clicked(object? sender, EventArgs e)
+    {
+        HighlightUnit(isCelsius: true);
         Preferences.Set("TemperatureUnit", "C");
-	}
+    }
 
-    private async void BTNFahrenheit_Clicked(object? sender, EventArgs e)
-	{
-		HighlightUnit(isCelsius: false);
+    private void BTNFahrenheit_Clicked(object? sender, EventArgs e)
+    {
+        HighlightUnit(isCelsius: false);
         Preferences.Set("TemperatureUnit", "F");
-	}
+    }
 
-    // Toggles button background colors between active yellow (#FFEFC144) and inactive white
+    // Applies selected/unselected styles to the temperature unit buttons
     private void HighlightUnit(bool isCelsius)
     {
         SetSelected(BTNCelsius, isCelsius);
@@ -63,7 +60,7 @@ public partial class SettingsPage : ContentPage
         Preferences.Set("SelectedCharacter", "robot");
     }
 
-    // Updates card background, border thickness, and label text to show active selection
+    // Applies selected/unselected styles and star indicator to the character cards
     private void HighlightCharacter(string character)
     {
         bool isCat = character == "cat";
@@ -87,7 +84,7 @@ public partial class SettingsPage : ContentPage
     private void BTNThemeDark_Clicked(object? sender, EventArgs e)
     {
         App.ApplyTheme("Dark");
-        HighlightTheme("Dark");    
+        HighlightTheme("Dark");
     }
 
     private void HighlightTheme(string theme)
@@ -97,23 +94,21 @@ public partial class SettingsPage : ContentPage
         SetSelected(BTNThemeDark, theme == "Dark");
     }
 
+    // Switches a button between the global active and inactive styles
     private static void SetSelected(Button btn, bool isSelected)
     {
         string key = isSelected ? "SelectedButtonStyle" : "UnselectedButtonStyle";
         btn.Style = (Style)Application.Current!.Resources[key];
     }
 
+    // Switches a character card and its label between active and inactive styles
     private static void SetCardSelected(Border card, Label label, bool isSelected, string name)
-{
-    string cardKey = isSelected ? "SelectedCardStyle" : "UnselectedCardStyle";
-    string labelKey = isSelected ? "SelectedCardLabelStyle" : "UnselectedCardLabelStyle";
+    {
+        string cardKey = isSelected ? "SelectedCardStyle" : "UnselectedCardStyle";
+        string labelKey = isSelected ? "SelectedCardLabelStyle" : "UnselectedCardLabelStyle";
 
-    card.Style = (Style)Application.Current!.Resources[cardKey];
-    label.Style = (Style)Application.Current!.Resources[labelKey];
-    label.Text = isSelected ? $"{name} ★" : name;
-}
-
-    
-
-   
+        card.Style = (Style)Application.Current!.Resources[cardKey];
+        label.Style = (Style)Application.Current!.Resources[labelKey];
+        label.Text = isSelected ? $"{name} ★" : name;
+    }
 }

@@ -8,19 +8,16 @@ public partial class ActivityEditPage : ContentPage
     // Receives the selected activity when editing; remains null when creating a new one
     public PlannedActivity? EditingActivity { get; set; }
 
-    // Holds the user's favourite cities loaded from favourites.json
+    // Holds the user's favorite cities loaded from favourites.json
     private List<CityLocation> _favouriteCities = new();
 
     // File path for saved activities inside the app's private data directory
     private static string ActivitiesFilePath =>
         Path.Combine(FileSystem.Current.AppDataDirectory, "activities.json");
 
-    // File path for saved favourites (matches FavoritesPage.GetFavouritesPath)
+    // File path for saved favorites (matches FavoritesPage.GetFavouritesPath)
     private static string FavouritesFilePath =>
         Path.Combine(FileSystem.Current.AppDataDirectory, "favourites.json");
-
-
-
 
     public ActivityEditPage()
     {
@@ -32,7 +29,7 @@ public partial class ActivityEditPage : ContentPage
     {
         base.OnAppearing();
 
-        // Load saved favourite cities from disk and populate the LocationPicker
+        // Load saved favorite cities from disk and populate the LocationPicker
         _favouriteCities = await LoadFavouriteCitiesAsync();
         LocationPicker.ItemsSource = _favouriteCities
             .Select(c => $"{c.City}, {c.Country}")
@@ -85,10 +82,10 @@ public partial class ActivityEditPage : ContentPage
             return;
         }
 
-        // Input validation: ensure the user selected a favourite city from the Picker
+        // Input validation: ensure the user selected a favorite city from the Picker
         if (LocationPicker.SelectedIndex < 0 || LocationPicker.SelectedIndex >= _favouriteCities.Count)
         {
-            await DisplayAlertAsync("Missing Location", "Please select a favourite city first.", "OK");
+            await DisplayAlertAsync("Missing Location", "Please select a favorite city first.", "OK");
             return;
         }
 
@@ -143,16 +140,14 @@ public partial class ActivityEditPage : ContentPage
         await Shell.Current.GoToAsync("..");
     }
 
-    // Reads saved favourite cities from favourites.json safely
+    // Reads saved favorite cities from favourites.json safely
     private async Task<List<CityLocation>> LoadFavouriteCitiesAsync()
     {
         try
         {
             // First-run safety: return an empty list if no favourites file exists yet
             if (!File.Exists(FavouritesFilePath))
-            {
                 return new List<CityLocation>();
-            }
 
             string json = await File.ReadAllTextAsync(FavouritesFilePath);
             return JsonSerializer.Deserialize<List<CityLocation>>(json) ?? new List<CityLocation>();
@@ -170,9 +165,7 @@ public partial class ActivityEditPage : ContentPage
         try
         {
             if (!File.Exists(ActivitiesFilePath))
-            {
                 return new List<PlannedActivity>();
-            }
 
             string json = await File.ReadAllTextAsync(ActivitiesFilePath);
             return JsonSerializer.Deserialize<List<PlannedActivity>>(json) ?? new List<PlannedActivity>();
