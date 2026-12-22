@@ -49,25 +49,43 @@ public partial class MainPage : ContentPage
 				location = await Geolocation.GetLocationAsync(request);
 			}
 
-			if (location != null)
-			{
-				// Convert latitude and longitude into readable city, region, and country names
-				var localNames = await Geocoding.GetPlacemarksAsync(location);
-				var localName = localNames?.FirstOrDefault();
+            if (location != null)
+            {
+				#if WINDOWS
+					// Windows requires a MapServiceToken for reverse geocoding, so hide the city labels and collapse the space
+					CityLabel.IsVisible = false;
+					LBLLocation.IsVisible = false;
+					Preferences.Set("CurrentCityName", "Current Location");
+				#else
+                CityLabel.IsVisible = true;
+                LBLLocation.IsVisible = true;
 
-				string city = localName?.Locality ?? localName?.SubAdminArea ?? "";
-				string region = localName?.AdminArea ?? "";
-				string country = localName?.CountryName ?? "";
+                string city = "Current Location";
+                string region = "";
+                string country = "";
 
-				LBLLocation.Text = $"\n{city}, {region}, {country}";
-				CityLabel.Text = city;
+                // Convert latitude and longitude into readable city, region, and country names
+                var localNames = await Geocoding.GetPlacemarksAsync(location);
+                var localName = localNames?.FirstOrDefault();
 
-				// Persist the current city name so ComparePage can reference it
-				Preferences.Set("CurrentCityName", city);
+                if (localName != null)
+                {
+                    city = localName.Locality ?? localName.SubAdminArea ?? city;
+                    region = localName.AdminArea ?? "";
+                    country = localName.CountryName ?? "";
+                }
 
-				await GetWeather(location.Latitude, location.Longitude);
-			}
-			else
+                var parts = new[] { city, region, country }.Where(p => !string.IsNullOrWhiteSpace(p));
+                LBLLocation.Text = $"\n{string.Join(", ", parts)}";
+                CityLabel.Text = city;
+
+                // Persist the current city name so ComparePage can reference it
+                Preferences.Set("CurrentCityName", city);
+#endif
+
+                await GetWeather(location.Latitude, location.Longitude);
+            }
+            else
 			{
 				LBLLocation.Text = "Unable to determine location.";
 			}

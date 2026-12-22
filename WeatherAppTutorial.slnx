@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="WeatherAppTutorial.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>
