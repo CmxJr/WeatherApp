@@ -205,7 +205,7 @@
                     <Button x:Name="BTNActivitPlanner"
                             Text="ACTIVITY PLANNER"
                             Style="{StaticResource MainButtonStyle}"
-                            Clicked="BTNActivitPlanner_Clicked" />
+                            Clicked="BTNActivityPlanner_Clicked" />
 
                     <BoxView Grid.Column="1"
                              Color="{AppThemeBinding Light={StaticResource ShadowColorLight}, Dark={StaticResource ShadowColorDark}}"
